@@ -131,6 +131,15 @@ p{margin:0}
 .cform .chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--sage)}
 .cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .thanks{padding:16px 18px;border-radius:14px;background:rgba(95,116,104,.14);color:var(--sage);font-weight:700}
+/* review form */
+#review-form{width:100%;text-align:left;margin:8px auto 0;scroll-margin-top:90px}
+.stars{border:0;padding:0;margin:0;display:grid;gap:6px}
+.stars legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.stars .row5{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{display:block;cursor:pointer;font-size:38px;line-height:1;color:rgba(160,106,114,.28);transition:color .15s;padding:2px}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--rose)}
+.stars input:focus-visible+label{outline:3px solid var(--sage);outline-offset:2px;border-radius:6px}
 /* share */
 .share-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
 .card .share-row{margin-top:auto;padding-top:6px}
@@ -266,6 +275,27 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <p class="lead">If a guide helped you, even a little, please leave a review. A few honest words help another overthinker decide whether a guide is right for them, and they help a one-person business keep going.</p>
 <div class="btns" style="justify-content:center"><a class="btn" href="https://gumroad.com/library">Leave a review on Gumroad</a><a class="btn ghost" href="mailto:herehold@herehold.com?subject=My%20Herehold%20review">Email your feedback</a></div>
 <p class="note">Open your Gumroad Library (or the link in your receipt email), choose your guide and tap the stars to rate it. Thank you for helping Herehold grow.</p>
+<p class="thanks" id="review-thanks" role="status" hidden>Thank you for your review! It means so much to a one-person business.</p>
+<form class="cform" id="review-form" action="https://formsubmit.co/herehold@herehold.com" method="POST">
+<h3 style="font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:30px;color:var(--rose);text-transform:uppercase;margin:0">Or review us right here</h3>
+<input type="hidden" name="_subject" value="New review from herehold.com">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://herehold.com/?reviewed=1#reviews">
+<div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+<fieldset class="stars"><legend>Your rating</legend><div class="row5">
+<input type="radio" id="st5" name="rating" value="5 stars" required><label for="st5" title="5 stars">★<span class="hp">5 stars</span></label>
+<input type="radio" id="st4" name="rating" value="4 stars"><label for="st4" title="4 stars">★<span class="hp">4 stars</span></label>
+<input type="radio" id="st3" name="rating" value="3 stars"><label for="st3" title="3 stars">★<span class="hp">3 stars</span></label>
+<input type="radio" id="st2" name="rating" value="2 stars"><label for="st2" title="2 stars">★<span class="hp">2 stars</span></label>
+<input type="radio" id="st1" name="rating" value="1 star"><label for="st1" title="1 star">★<span class="hp">1 star</span></label>
+</div></fieldset>
+<label>Which guide?<select name="guide"><option>The Overthinking Survival Guide</option><option>The Life-Reset Planner</option><option>The Boundary-Setting Text Message Pack</option><option>The Self-Worth Journal</option><option>The 30-Day Personal Reset Challenge</option><option>The Ultimate Emotional Organization Bundle</option><option>Herehold in general</option></select></label>
+<label>Your review<textarea name="review" placeholder="What helped? What could be better?" required></textarea></label>
+<label>Your first name (or initials)<input type="text" name="name" autocomplete="given-name"></label>
+<label>Your email (optional, never shown)<input type="email" name="email" autocomplete="email"></label>
+<label class="chk"><input type="checkbox" name="ok_to_share" value="Yes, Herehold may share this review">Herehold may share my review on the website or social media</label>
+<div class="btns"><button type="submit" class="btn">Send my review</button></div>
+</form>
 </div>
 </section>
 
@@ -338,10 +368,11 @@ const ways=[
  ['Back or invest','Angel investors and early backers can help launch the full line. Email herehold@herehold.com to talk.'],
  ['Lend your skills','Mental health professionals, marketers and creators: your feedback or collaboration would mean the world.']
 ];
-document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3>${w[0]}</h3><p>${w[1]}</p>${i===1?'<div class="share-row"><a class="btn" href="#contact">Send a message</a><a class="btn ghost" href="mailto:herehold@herehold.com">Email us</a></div>':''}${i===0?'<div class="share-row"><a class="btn" href="https://herehold.gumroad.com/">Shop on Gumroad</a></div>':''}${i===2?'<div class="share-row"><button type="button" class="btn" data-share>Share Herehold</button><span class="share-msg" role="status" aria-live="polite"></span></div>':''}</div>`).join('');
+document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3>${w[0]}</h3><p>${w[1]}</p>${i===1?'<div class="share-row"><a class="btn" href="#contact">Send a message</a><a class="btn ghost" href="mailto:herehold@herehold.com">Email us</a></div>':''}${i===0?'<div class="share-row"><a class="btn" href="https://herehold.gumroad.com/">Shop on Gumroad</a></div>':''}${i===3?'<div class="share-row"><a class="btn" href="#review-form">Write a review</a></div>':''}${i===2?'<div class="share-row"><button type="button" class="btn" data-share>Share Herehold</button><span class="share-msg" role="status" aria-live="polite"></span></div>':''}</div>`).join('');
 }
 </script>
 <script>
+if(new URLSearchParams(location.search).get('reviewed')==='1'){const r=document.getElementById('review-thanks');if(r)r.hidden=false;}
 if(new URLSearchParams(location.search).get('sent')==='1'){const t=document.getElementById('form-thanks');if(t)t.hidden=false;}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-share]'); if(!b) return;
