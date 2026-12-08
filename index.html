@@ -140,16 +140,19 @@ p{margin:0}
 .stars label{display:block;cursor:pointer;font-size:38px;line-height:1;color:rgba(160,106,114,.28);transition:color .15s;padding:2px}
 .stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--rose)}
 .stars input:focus-visible+label{outline:3px solid var(--sage);outline-offset:2px;border-radius:6px}
-/* sub-pages (tabs) */
-.subpage{display:none}
-.subpage.on{display:block;min-height:calc(100vh - 140px)}
-body.sub header,body.sub section:not(.subpage){display:none}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 34px;max-width:900px}
-.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:rgba(255,255,255,.6);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
-.tabs a:hover{border-color:var(--rose);color:var(--rose)}
-.tabs a[aria-current=page]{background:var(--rose);border-color:var(--rose);color:#FFF9F3}
-.tabs a.home{border-style:dashed}
-.tabs a:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+/* collapsible sections */
+.acc{padding-block:clamp(18px,2.6vw,28px)}
+.acc.open{padding-block:clamp(40px,6vw,88px)}
+.acc:not(.open) > .wrap,.acc:not(.open) > .flor{display:none!important}
+.acc-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1240px;margin:0 auto;padding:18px 22px;border:2px solid var(--line);border-radius:20px;background:rgba(255,255,255,.6);cursor:pointer;font:inherit;color:var(--ink);text-align:left;position:relative;z-index:1;box-shadow:0 6px 18px rgba(120,96,90,.08)}
+.acc-bar:hover{border-color:var(--rose)}
+.acc-bar:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.acc.open .acc-bar{margin-bottom:30px}
+.acc-t{display:grid;gap:2px}
+.acc-t b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(22px,2.6vw,30px);color:var(--rose);text-transform:uppercase;line-height:1.1}
+.acc-t span{font-size:15px;color:var(--soft)}
+.acc-ic{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:999px;background:var(--rose);color:#FFF9F3;font-weight:700;font-size:15px;white-space:nowrap}
+.acc.open .acc-ic{background:transparent;color:var(--rose);border:2px solid var(--rose)}
 /* share */
 .share-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
 .card .share-row{margin-top:auto;padding-top:6px}
@@ -278,7 +281,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 </div>
 </section>
 
-<section class="band alt sheen subpage" id="reviews">
+<section class="band alt sheen acc" id="reviews">
 <div class="wrap" style="max-width:820px;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
 <p class="hand">Your words help someone else find their way here.</p>
 <h2>Tried a Herehold guide?</h2>
@@ -309,7 +312,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 </div>
 </section>
 
-<section class="band subpage" id="collab">
+<section class="band acc" id="collab">
 <div class="wrap" style="max-width:820px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center">
 <p class="hand">Better together.</p>
 <h2>Lend your skills</h2>
@@ -331,7 +334,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 </div>
 </section>
 
-<section class="band alt sheen subpage" id="request">
+<section class="band alt sheen acc" id="request">
 <div class="wrap" style="max-width:820px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center">
 <p class="hand">You tell us what helps.</p>
 <h2>What should Herehold make next?</h2>
@@ -364,7 +367,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 </div>
 </section>
 
-<section class="band alt sheen subpage" id="contact">
+<section class="band alt sheen acc" id="contact">
 <div class="wrap contact">
 <div>
 <div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>Get in touch</h2><p>Questions, partnerships, investing or just a kind word: the founder would love to hear from you.</p></div></div>
@@ -426,23 +429,26 @@ document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3
 </script>
 <script>
 (function(){
- const SUB={contact:'Contact us',reviews:'Leave a review',request:'Request a guide',collab:'Collaborate'};
+ const ACC={contact:['Contact us','Send a message or email Herehold directly'],reviews:['Leave a review','Rate a guide and tell others how it helped'],request:['Request a guide, workbook or course','Tell us what you would love Herehold to make next'],collab:['Lend your skills','Mental health pros, marketers and creators: collaborate or share feedback']};
  const ALIAS={'review-form':'reviews'};
- Object.keys(SUB).forEach(id=>{
+ function setOpen(sec,open){sec.classList.toggle('open',open);const b=sec.querySelector('.acc-bar');b.setAttribute('aria-expanded',open);b.querySelector('.acc-ic').textContent=open?'Close \u2212':'Open +';}
+ Object.keys(ACC).forEach(id=>{
   const sec=document.getElementById(id); if(!sec) return;
-  const nav=document.createElement('nav'); nav.className='tabs'; nav.setAttribute('aria-label','Get involved');
-  nav.innerHTML='<a class="home" href="#top">← Home</a>'+Object.keys(SUB).map(k=>`<a href="#${k}"${k===id?' aria-current="page"':''}>${SUB[k]}</a>`).join('');
-  nav.style.position='relative'; nav.style.zIndex='1'; const wrap=sec.querySelector(':scope > .wrap'); if(wrap) wrap.before(nav); else sec.prepend(nav);
+  const wrap=sec.querySelector(':scope > .wrap'); if(wrap) wrap.id=id+'-panel';
+  const b=document.createElement('button'); b.type='button'; b.className='acc-bar'; b.setAttribute('aria-controls',id+'-panel');
+  b.innerHTML=`<span class="acc-t"><b>${ACC[id][0]}</b><span>${ACC[id][1]}</span></span><span class="acc-ic"></span>`;
+  b.addEventListener('click',()=>setOpen(sec,!sec.classList.contains('open')));
+  if(wrap) wrap.before(b); else sec.prepend(b);
+  setOpen(sec,false);
  });
  function route(){
-  let id=decodeURIComponent(location.hash.slice(1)); const target=id; id=ALIAS[id]||id;
-  const on=Object.prototype.hasOwnProperty.call(SUB,id);
-  document.body.classList.toggle('sub',on);
-  Object.keys(SUB).forEach(k=>{const s=document.getElementById(k); if(s) s.classList.toggle('on',on&&k===id);});
-  if(on){ if(target!==id){const t=document.getElementById(target); if(t){t.scrollIntoView();return;}} window.scrollTo(0,0); }
-  else if(target){const t=document.getElementById(target); if(t) requestAnimationFrame(()=>t.scrollIntoView());}
+  const target=decodeURIComponent(location.hash.slice(1)); const id=ALIAS[target]||target;
+  if(!Object.prototype.hasOwnProperty.call(ACC,id)) return;
+  const sec=document.getElementById(id); setOpen(sec,true);
+  const t=document.getElementById(target)||sec; requestAnimationFrame(()=>t.scrollIntoView());
  }
  window.addEventListener('hashchange',route); route();
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a) return; const t=a.getAttribute('href').slice(1); const id=ALIAS[t]||t; if(Object.prototype.hasOwnProperty.call(ACC,id)&&location.hash==='#'+t){e.preventDefault(); route();}});
 })();
 if(new URLSearchParams(location.search).get('requested')==='1'){const q=document.getElementById('request-thanks');if(q)q.hidden=false;}
 if(new URLSearchParams(location.search).get('collab')==='1'){const c=document.getElementById('collab-thanks');if(c)c.hidden=false;}
