@@ -156,6 +156,16 @@ p{margin:0}
 .acc-t span{font-size:15px;color:var(--soft)}
 .acc-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--rose);color:var(--rose);font-size:22px;font-weight:500;line-height:1}
 .acc.open .acc-ic{background:var(--rose);color:#FFF9F3}
+.acc-grp{padding:0 max(5vw,16px);background:var(--bg)}
+.grp-panel{display:none;padding-bottom:6px}
+.acc-grp.open > .grp-panel{display:block}
+.grp-panel .acc:not(.open){padding:0 max(5vw,16px)}
+.grp-panel .acc-bar{max-width:920px;padding:16px 6px}
+.grp-panel .acc-t b{font-size:clamp(16px,1.6vw,18px)}
+.grp-panel .acc-t span{font-size:14px}
+.grp-panel .acc-ic{width:30px;height:30px;font-size:19px}
+.acc-grp.open > .acc-bar{margin-bottom:4px}
+.acc-grp.open > .acc-bar .acc-ic{background:var(--rose);color:#FFF9F3}
 .story.acc.open .acc-bar{background:#FBF7F1;border-radius:16px;padding:16px 20px;border:0}
 /* share */
 .share-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
@@ -455,11 +465,20 @@ document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3
   sec.prepend(b);
   setOpen(sec,false);
  });
+ const GROUP=['investors','support','reviews','collab','request','checkin','contact'];
+ const grp=document.createElement('div'); grp.className='acc-grp'; grp.id='get-involved';
+ const gb=document.createElement('button'); gb.type='button'; gb.className='acc-bar'; gb.setAttribute('aria-controls','get-involved-panel');
+ gb.innerHTML='<span class="acc-t"><b>Get involved &amp; get in touch</b><span>Investing, ways to help, reviews, guide requests, collaborations, the check-in and contact</span></span><span class="acc-ic"></span>';
+ const gp=document.createElement('div'); gp.className='grp-panel'; gp.id='get-involved-panel';
+ grp.append(gb,gp);
+ const first=document.getElementById(GROUP[0]); if(first){ first.before(grp); GROUP.forEach(g=>{const e=document.getElementById(g); if(e) gp.append(e);}); }
+ function setGroup(open){grp.classList.toggle('open',open); gb.setAttribute('aria-expanded',open); gb.querySelector('.acc-ic').textContent=open?'\u2212':'+';}
+ gb.addEventListener('click',()=>setGroup(!grp.classList.contains('open'))); setGroup(false);
  {const sh=document.getElementById('shop'); if(sh){const d=document.createElement('div'); d.className='acc-intro'; d.innerHTML='<p>Take a look around. Open whatever you need.</p>'; sh.before(d);}}
  function route(){
   const target=decodeURIComponent(location.hash.slice(1)); const id=ALIAS[target]||target;
   if(!Object.prototype.hasOwnProperty.call(ACC,id)) return;
-  const sec=document.getElementById(id); setOpen(sec,true);
+  const sec=document.getElementById(id); if(GROUP.includes(id)) setGroup(true); setOpen(sec,true);
   const t=document.getElementById(target)||sec; requestAnimationFrame(()=>t.scrollIntoView());
  }
  window.addEventListener('hashchange',route); route();
