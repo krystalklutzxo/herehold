@@ -443,11 +443,11 @@ document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3
 </script>
 <script>
 (function(){
+ {const st=document.getElementById('story'), sh=document.getElementById('shop'); if(st&&sh) sh.before(st);}
  const ACC={
   shop:['The Herehold shop','Six guides and the full bundle, from $5'],
   inside:['Inside The Overthinking Survival Guide','A peek at the pages and what you\u2019ll work through'],
   why:['Designed to keep your mind on the page','Why the guides look and feel the way they do'],
-  story:['A note from the founder','Why Herehold exists'],
   investors:['For investors and early backers','Our first angel round and where it goes'],
   support:['How you can help','Small ways to help a one-person brand grow'],
   reviews:['Leave a review','Rate a guide and tell others how it helped'],
