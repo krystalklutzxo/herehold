@@ -314,7 +314,7 @@ const ways=[
  ['Back or invest','Angel investors and early backers can help launch the full line. Email herehold@herehold.com to talk.'],
  ['Lend your skills','Mental health professionals, marketers and creators: your feedback or collaboration would mean the world.']
 ];
-document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3>${w[0]}</h3><p>${w[1]}</p>${i===2?'<div class="share-row"><button type="button" class="btn" data-share>Share Herehold</button><span class="share-msg" role="status" aria-live="polite"></span></div>':''}</div>`).join('');
+document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3>${w[0]}</h3><p>${w[1]}</p>${i===0?'<div class="share-row"><a class="btn" href="https://herehold.gumroad.com/">Shop on Gumroad</a></div>':''}${i===2?'<div class="share-row"><button type="button" class="btn" data-share>Share Herehold</button><span class="share-msg" role="status" aria-live="polite"></span></div>':''}</div>`).join('');
 }
 </script>
 <script>
