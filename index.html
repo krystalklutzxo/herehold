@@ -112,6 +112,15 @@ p{margin:0}
 .row .k{font-weight:700;min-width:6.5em}
 .phone{font-family:'Anton',Impact,sans-serif;font-size:32px;color:var(--rose);white-space:nowrap;letter-spacing:.02em}
 .copied{font-size:14px;color:var(--sage);font-weight:700}
+/* launch sale banner */
+.promo{background:var(--sage);color:#FFF9F3;background-image:linear-gradient(118deg,transparent 20%,rgba(255,255,255,.16) 38%,transparent 56%)}
+.promo .wrap{display:flex;align-items:center;justify-content:center;gap:8px 16px;flex-wrap:wrap;padding:10px max(5vw,16px);text-align:center;font-size:15px;line-height:1.4}
+.promo .tag{font-family:'Anton',Impact,sans-serif;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#FFF9F3}
+.promo .pct{color:#F6D9C6}
+.promo .end{font-weight:700}
+.promo a{display:inline-flex;align-items:center;min-height:36px;padding:6px 16px;border-radius:999px;background:#FFF9F3;color:var(--deep);font-weight:700;text-decoration:none;white-space:nowrap}
+.promo a:hover{background:#F6E6DC}
+.promo a:focus-visible{outline:3px solid #FFF9F3;outline-offset:3px}
 footer{background:var(--bg2);border-top:1px solid var(--line)}
 footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 .note{font-size:14px;color:var(--soft)}
@@ -125,6 +134,12 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="bl"><g fill="#A06A72" fill-opacity=".85" stroke="#fff" stroke-width=".8"><ellipse cx="18" cy="9" rx="4.5" ry="7.5"/><ellipse cx="18" cy="9" rx="4.5" ry="7.5" transform="rotate(72 18 18)"/><ellipse cx="18" cy="9" rx="4.5" ry="7.5" transform="rotate(144 18 18)"/><ellipse cx="18" cy="9" rx="4.5" ry="7.5" transform="rotate(216 18 18)"/><ellipse cx="18" cy="9" rx="4.5" ry="7.5" transform="rotate(288 18 18)"/></g><circle cx="18" cy="18" r="3" fill="#BE9F75"/></g>
 </defs></svg>
+
+<aside class="promo" aria-label="Launch sale"><div class="wrap">
+<span class="tag">Launch sale · <span class="pct">20% off</span></span>
+<span>Ends <span class="end">December 17</span>. Your discount is applied automatically at checkout.</span>
+<a href="https://herehold.gumroad.com/">Shop the sale →</a>
+</div></aside>
 
 <nav class="nav" aria-label="Main"><div class="wrap">
 <a class="brand" href="#top" aria-label="Herehold home"><img src="data:image/webp;base64,UklGRlAMAABXRUJQVlA4WAoAAAAQAAAAdwAAdwAAQUxQSBYGAAABBnr4/5eRpyRd755t27Zt27Zt27Zt+362OZ3OzHoHnVme77ad5nmKNDvtPPff3ScR4VCylboBrgQw5FlCmj/A/0gydbkKY1oNIy4zpdHqWiIuNywGRVyuogUFNB/2yLjOPqixjxzaTKBVjXepWzu4gNUtS1aHUJATOjlsyy47KLuZODqPJYzGH4w8zWE5osFRHI+4Ev/oe9wq8xAu2/zt2KevwRN8mEvwMH+CqJhv6AQPcqJinYzRpUtlyFEZxaUpi7PvLm5BkhXuirGLkpa842pJ5eQVofGNH8JtSLPCwfEN1+Bpx5In5TwdX5OSSSMbJhIaW9R38LI8lbmqJzSutFgvd+TJ4b2LxZhKI6NSjKmubWRGW12MAxNGNmUCof82iTQcNrLh0JjUK7dBrXh9bpYxqKYicbAahJt3jOR5dHu4zTREEWs8deelANAahPR0S5ryz1+1BIVEi73EdkfWV/oX0zjEiz9etwkBxGdL4UT5fkOJ40wRYMPz35hWmFn54jnL4UB58mUrhSwoPC/bXz1LtJAZy5z2caaQzXR+WvEc5Adu2RaAgac3JKJmkSom1U8q/g4V3f4KWPuu2WZXvltP5F4hFU5Rg1e4BThlxfHXK2sRMMEc8qRM//y4qH9mBCvemTRbF3b+0pvSzXuIVmm6kVuCw/nlhhqigsLICR0c5eD7AjjajxNBgzp3jpnWkx2D/RlDN8+tNCkcxW3hiZyylWiWwhI3d4qGjpsWJ5oo5wafFlsTKSPTP9hupJK5fSpNjGwSdgn/utCdJRC0HPToKKOoMOrRg1oINNG0k4yeBFJIl4a63UxQ61TaTUlzngsXbOClWsJCioJaVPk3IMpR94CZ0VOAUfgl58JoH9/g5qq0+onbCHGOXoJoI3vfZ2Sx90oJw0PPL8WUy3rutUrokZfiYT5nRaLJ/L8hwrLfFhIpD51DfRnDI/PSSkcAhb3DewsLieVDT1sYfs750Tag4AHJ7h0rT5Qs1sedcJm7OGHyWPz7ANK9Q50uvMiUFjdSefWpY/NwGVUr+55LWe07/ihg/pL1AXr+KS9S+cCp3Jap/6+QGtmzc2/JDyP3S8FIBegwz668udyv3JGRi+VEw0nFALqHSik/G62zlvTsCMyPZbo4xx7ekjCZSRukVeBWcstyUBced+1I6ACpbrnM9cbwOZTVf9Ot+0+tryz7KZndNQoboKg1HBmxcH/4UShcG5jkZu8WoOu7GhpVu3w5tyHjsrYME0Y2CZxbw/wlFwQS5smejkYtXnQg1ShPomFE3836fdlfzFSQjfaJzVQ0RPHwl5LjiFAUDsr70TXUmxbp4tmejkotlpMKl51MI6OinWv4uTPpzz7QKoDRMb4loKNJcha35dQFouKh4WRfyTAyfYMdAkAvHO7p6IRN5raU6miiCOqmMf7DLP3SI0T2vWj/zmJkc8uWW+XsoNJwjKl7Ov8LRADaNiI+itB1u9QqtjNfCw41X3UlfR1GSbiUKF0SqQ8AVUrSxQN9osIuWQ9e1yr05T6M/rsDI2sMyCS08ImfGHnKzWy0Dgy2i5Bsm7tyqC+qx4PEHAd/ruIdESUrLMgYXlnuEsFAz26uL3quwUV82JFQV5Aa3w/c1H1lWYikeaqHWMid3AoVG1MJ9bJ+3JMMKcsw9OJlHmIij4WLA3sDwkDWSauk27WmDdFy6ZrYAFSRe3gZoeZ1pEbD2cWFvq5VkM0wLydu9hjJ1Rx2mDnWG97OJt2uVQC9rfu0IGITPKyfW2KT/7EiwbLz0gXxoz43dx9fNF6ywVTu2GJ1DMGB2S5RBh3Fj9fwEDupe4jDLosCzxHcMdCHTCCnnm27isUQACPYdQIX/LlR5vMZ/ebP/sCbUKKz8NGWJKafVLyu6oyMO0E5vsA/yy5h/trlwtBVhzn6aAItvp+tKGm5LOVFXYfCpefyHsP1pLP50ac1ut6Yf/ptOu7rvzxj2GpN9Ck9kzX1Nw9tiLM3+JwnwLpXjfqVA5npQ/nc3DfPWMN3CarhuzMjwEoH3/nNqLfeu3a/5Xy7AlIdzPwvII1NweOvJmaqBt567vpVyBTkP1QYVlA4IBQGAAAwHgCdASp4AHgAPmEuk0ckIqGhJRGqgIAMCWMA1wVOO0eiXbS+YD9gPWL/0Hqv8m7rAPQA/Y702PYo/cn9wPgA/Yf//5yB/gO1GvZ9AfYXKk4JcbnfCeAeeX9XfYJzaPU3sB/yf+09XX9ivYI/UsorUiPOlq1ZD8DfATm7q1bdhpQ3r1jtgJqSfBcGVJg8K+n2AvenWULwoZRRk48EeOntC8Tuy5inh6v6MexYkP+jYZ0FmQJH4P6j9YO2Uc7sz/J4Sx/3Ccg7bt7yK5wgkoqwH63vU5cwQsCfXlsA3JvNvgDtM11kYTkKORU8N9w7J0MbQuXzeMwebTMAAP79NmgA/cjP3U0/Y1hK9XeAt3n478P3B0wx0qBuf2dIAE/Bz+qeDnx2/RD8rvxeXAfjHyiwa/R5yrmhpqh1oqNvi2qkt0BKQDbieON1fDyXWdr594XrY7XlkpTdXwD6NE0T/jqfEogAf5lG3nWVwfDjg3G30yqPO1q/lu7XBAPrUyfZE/Dlfahl0EYpvU3PCh+aAutJPukySfdBAgGH1YPK9ZH+7R/mGJB+bOfUQxja9Tg3bw+jiCTzfeS5xCLptHB+z4mpWcVm92muZpRrLDMyYNWw2VzNuy/18AouDtzh3MocYE5Wq20fL3dcCvWF3BfVPxaqLOimCV57C1Vb4tKa4FXauaatWIxpZHwnrDErjuO5ytcGgSBgMiXmFVejggqamXy78s+ryJccUTOfAFPADYef1c7y2EdzugjJevIi7/uVysF+97h64YZtixMCmjEJ3fjgPN+YcnGM7hSODnX1MkJIXhw7LcUM3lUFaVj454qgyCNSy5Bp7jVAEih1riRIvJVBbyWDbPpazB1kD6rsQnBQ99Y6hI00zDj/bIakb2/rMXvKPKts0waQHLQeRUwiqeVqS4dHcAQaAPXVG/FpA/DYNIVfHHrKQGTyrzdq6KZoc3/EAXDLx/KhUmB07DiF78jV7S3ugN8SONO4QIhR4hBS2oUgaKDUIteM+0IcE8hOxGKaIc3bDe3zRaMYA+vpx+L8WVVNLicb0QR280VEA4JjTOm8vcreyLLg83l21XVcz+pl1bHhbTQ8R2MHVQDSu7T1xIcQOXU0PS9Tt633DUUURaUNvTXF3YpSNhcMEr/b9QALzLddb0983HbBpXE6a16NSJY6+8jAECQQCtvHlTHGACX/FOdK7e4+ujB7A01ID0UlTIHauMm6gqUFUVB3Vvhw4Ps2IvQMsfTpX+NraVbBmHSQmUAtzT7LLFeye5GufYOcYQv4ojfYyPl+SbTzomDOMW6PUMUlM1sZ9BMkCGDfpv74SeM+epyQXt6wHjbXYB3OaMrX7Cb7qKifKikXEUFz7zmr43ugPUrx/jPpE1uFXdISMsReEeMRCKGAHZnmo+RXBQuyPQt+nvgzr4XEb5jCo587VfJJz2O7Mbdwhs/8jjmt/wY6/9e6mvuiFgsSCNn28HWZTTe8K0aty+NsAIenrFCurDslLfcka2afMzD3NF69xWM2n06z56jGQMoKtx4Zb5kbIBPyt5jgQnZ0mPvnhv/78n/99n//78wQ+9z/CO/vfK/o9LCs/ZrJpNDX7Huxs7ag37y9qpC5pI9OVgpc3ExgEkAw115YAVAlmiNdGJ2WQtWaWPm58Nim8VgnwAUNU1kewYrfSeBx0H6bI6TrNopK7eZHLegMzcm227T7KHSsKvi7r3opnLXUo+Zf9ZzADuwilWE6yMkdYyMq9lVLSSqD1tficFG4aoX3fOtWrHtp4yTu1DnoxmA8p32n88RLplyys4qY+bTzWljG8mbDr8MpvlzPXG99qZHWU3baRoZdu2qXqb0nhDwvV3d9skxc0M7Q0dkL1/OGnDyTyWqZhEapkt39J7588xUHM/Fv1dzj/N1O/F1q68mObasAqCupLaqSpAYLNy04l0x27Y9f4tlWqMwoTSGsimcJARxtEjP3ikGPVdP0IhfMbJGX5YTHVLh7U+GBmOMXViD1HlJh5HEYH+KUPaElefuX/IKp/61ZizeiVUkVqmSZv+lWjqtF/s/sF6PST6juFQfyjaGoAAAAAA==" alt=""><span class="word"><span class="h">here</span><span class="o">hold</span></span></a>
@@ -151,9 +166,9 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 
 <section class="band" id="shop">
 <div class="wrap">
-<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>The Herehold shop</h2><p>All five guides are live, plus the full bundle for the best value. Each one tackles a single everyday struggle, and together they build into the full bundle.</p></div></div>
+<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>The Herehold shop</h2><p>All five guides are live, plus the bundle that brings them together for the best value. Each guide tackles a single everyday struggle.</p></div></div>
 <div class="grid3" id="products"></div>
-<p class="note" style="margin-top:18px">The shop is open on Gumroad at <a href="https://herehold.gumroad.com/">herehold.gumroad.com</a>. New guides are added as they launch; email <a href="mailto:herehold@herehold.com"><b>herehold@herehold.com</b></a> to hear the moment each one is available.</p>
+<p class="note" style="margin-top:18px">The shop is open on Gumroad at <a href="https://herehold.gumroad.com/">herehold.gumroad.com</a>. Every guide is an instant digital download, and all sales are final. Questions? Email <a href="mailto:herehold@herehold.com"><b>herehold@herehold.com</b></a>.</p>
 </div>
 </section>
 
@@ -192,7 +207,6 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <div class="letter">
 <h2>A note from the founder</h2>
 <p>I’m a disabled woman, and I’ve lived through more hard and traumatic things than I could ever list here. Everything inside Herehold, I learned first-hand.</p>
-<p>I’ve also spent years supporting people living with disabilities and cognitive and mental health challenges. I’ve worked in retail and customer service, and I’ve started and run more businesses than I can name. Through all of it, I learned how to keep going.</p>
 <p>I’m resilient, and the tools in these guides are why. They’re the ones that got me through: quieting a racing mind, separating facts from fear, setting boundaries and finding my way back to myself on the hardest days.</p>
 <p>I built Herehold so you don’t have to figure it all out alone. Every guide is made to be easy to read, gentle to use and honest about what it is, with no subscription, no waiting list and no label.</p>
 <p>Right now Herehold is one person, five finished guides and a lot of heart. Every purchase, share and kind word helps it reach someone who needs it. Thank you for being here.</p>
@@ -271,8 +285,8 @@ const products=[
  {n:'The Life-Reset Planner',p:'$5',s:'On sale',d:'A 31-page fillable planner: a life audit, brain dump, daily, weekly and monthly resets, a money reset and a low-energy plan.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/liferesetplanner'},
  {n:'The Boundary-Setting Text Message Pack',p:'$9',s:'On sale',d:'83 ready-to-copy messages for saying no, taking space and setting boundaries with family, friends, dating, work and caregiving.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/BoundarSettingTextMessagePac'},
  {n:'The Self-Worth Journal',p:'$12',s:'On sale',d:'A gentle, fillable journal for noticing your strengths and speaking to yourself with more kindness.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/self_worth_journa'},
- {n:'30-Day Personal Reset Challenge',p:'$17',s:'On sale',d:'An 85-page fillable workbook: one small step and one honest check-in a day for 30 days, with a daily tracker and your own reset plan.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/30DayPersonalResetChallenge'},
- {n:'Ultimate Emotional Organization Bundle',p:'$27',s:'Best value',d:'The full Herehold collection in one place, for the best value: all five guides, $50 separately.',f:'Save $23 · instant download',u:'https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle'}
+ {n:'The 30-Day Personal Reset Challenge',p:'$17',s:'On sale',d:'An 85-page fillable workbook: one small step and one honest check-in a day for 30 days, with a daily tracker and your own reset plan.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/30DayPersonalResetChallenge'},
+ {n:'The Ultimate Emotional Organization Bundle',p:'$27',s:'Best value',d:'The full Herehold collection in one place, for the best value: all five guides, $50 separately.',f:'Save $23 · instant download',u:'https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle'}
 ];
 document.getElementById('products').innerHTML=products.map((x,i)=>`<article class="card prod${i?'':' feature'}"><div class="top"><span class="price">${x.p}</span><span class="status${x.u?' ready':''}">${x.s}</span></div><h3>${x.n}</h3><p>${x.d}</p><p class="foot">${x.f}</p>${x.u?`<a class="btn" href="${x.u}">Buy on Gumroad · ${x.p}</a>`:''}</article>`).join('');
 const uses=[['Marketing & content',40,'$20K'],['New products',20,'$10K'],['Founder time',20,'$10K'],['Business setup & legal',8,'$4K'],['Tools & platforms',6,'$3K'],['Reserve',6,'$3K']];
