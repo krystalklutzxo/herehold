@@ -143,7 +143,9 @@ p{margin:0}
 /* collapsible sections */
 .acc{padding-block:clamp(18px,2.6vw,28px)}
 .acc.open{padding-block:clamp(40px,6vw,88px)}
-.acc:not(.open) > .wrap,.acc:not(.open) > .flor{display:none!important}
+.acc:not(.open) > :not(.acc-bar){display:none!important}
+.story.acc:not(.open){background:var(--bg)}
+.story .acc-bar{background:#FBF7F1;border-color:rgba(255,255,255,.5)}
 .acc-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1240px;margin:0 auto;padding:18px 22px;border:2px solid var(--line);border-radius:20px;background:rgba(255,255,255,.6);cursor:pointer;font:inherit;color:var(--ink);text-align:left;position:relative;z-index:1;box-shadow:0 6px 18px rgba(120,96,90,.08)}
 .acc-bar:hover{border-color:var(--rose)}
 .acc-bar:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
@@ -429,16 +431,26 @@ document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3
 </script>
 <script>
 (function(){
- const ACC={contact:['Contact us','Send a message or email Herehold directly'],reviews:['Leave a review','Rate a guide and tell others how it helped'],request:['Request a guide, workbook or course','Tell us what you would love Herehold to make next'],collab:['Lend your skills','Mental health pros, marketers and creators: collaborate or share feedback']};
+ const ACC={
+  shop:['The Herehold shop','Six guides and the full bundle, from $5'],
+  inside:['Inside The Overthinking Survival Guide','A peek at the pages and what you\u2019ll work through'],
+  why:['Designed to keep your mind on the page','Why the guides look and feel the way they do'],
+  story:['A note from the founder','Why Herehold exists'],
+  investors:['For investors and early backers','Our first angel round and where it goes'],
+  support:['How you can help','Small ways to help a one-person brand grow'],
+  reviews:['Leave a review','Rate a guide and tell others how it helped'],
+  collab:['Lend your skills','Mental health pros, marketers and creators: collaborate or share feedback'],
+  request:['Request a guide, workbook or course','Tell us what you would love Herehold to make next'],
+  checkin:['The Herehold Monthly Check-In','One gentle email a month, only if you want it'],
+  contact:['Contact us','Send a message or email Herehold directly']};
  const ALIAS={'review-form':'reviews'};
  function setOpen(sec,open){sec.classList.toggle('open',open);const b=sec.querySelector('.acc-bar');b.setAttribute('aria-expanded',open);b.querySelector('.acc-ic').textContent=open?'Close \u2212':'Open +';}
  Object.keys(ACC).forEach(id=>{
-  const sec=document.getElementById(id); if(!sec) return;
-  const wrap=sec.querySelector(':scope > .wrap'); if(wrap) wrap.id=id+'-panel';
-  const b=document.createElement('button'); b.type='button'; b.className='acc-bar'; b.setAttribute('aria-controls',id+'-panel');
+  const sec=document.getElementById(id); if(!sec) return; sec.classList.add('acc');
+  const b=document.createElement('button'); b.type='button'; b.className='acc-bar'; b.setAttribute('aria-controls',id);
   b.innerHTML=`<span class="acc-t"><b>${ACC[id][0]}</b><span>${ACC[id][1]}</span></span><span class="acc-ic"></span>`;
   b.addEventListener('click',()=>setOpen(sec,!sec.classList.contains('open')));
-  if(wrap) wrap.before(b); else sec.prepend(b);
+  sec.prepend(b);
   setOpen(sec,false);
  });
  function route(){
