@@ -141,20 +141,22 @@ p{margin:0}
 .stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--rose)}
 .stars input:focus-visible+label{outline:3px solid var(--sage);outline-offset:2px;border-radius:6px}
 /* collapsible sections */
-.acc{padding-block:clamp(18px,2.6vw,28px)}
-.acc.open{padding-block:clamp(40px,6vw,88px)}
+.acc-intro{text-align:center;padding:34px 16px 6px;background:var(--bg)}
+.acc-intro p{font-family:'Caveat',cursive;font-size:30px;color:var(--sage);line-height:1.1;margin:0}
+.acc:not(.open){padding:0 max(5vw,16px);background:var(--bg)!important;background-image:none!important}
 .acc:not(.open) > :not(.acc-bar){display:none!important}
-.story.acc:not(.open){background:var(--bg)}
-.story .acc-bar{background:#FBF7F1;border-color:rgba(255,255,255,.5)}
-.acc-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1240px;margin:0 auto;padding:18px 22px;border:2px solid var(--line);border-radius:20px;background:rgba(255,255,255,.6);cursor:pointer;font:inherit;color:var(--ink);text-align:left;position:relative;z-index:1;box-shadow:0 6px 18px rgba(120,96,90,.08)}
-.acc-bar:hover{border-color:var(--rose)}
-.acc-bar:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
-.acc.open .acc-bar{margin-bottom:30px}
-.acc-t{display:grid;gap:2px}
-.acc-t b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(22px,2.6vw,30px);color:var(--rose);text-transform:uppercase;line-height:1.1}
+.acc.open{padding-block:clamp(28px,4vw,56px) clamp(40px,6vw,88px)}
+.acc-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:980px;margin:0 auto;padding:20px 6px;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;font:inherit;color:var(--ink);text-align:left;position:relative;z-index:1}
+#shop .acc-bar{border-top:1px solid var(--line)}
+.acc-bar:hover .acc-t b{color:var(--deep)}
+.acc-bar:focus-visible{outline:3px solid var(--sage);outline-offset:3px;border-radius:8px}
+.acc.open .acc-bar{margin-bottom:28px}
+.acc-t{display:grid;gap:3px}
+.acc-t b{font-family:'DM Sans',Arial,sans-serif;font-weight:700;font-size:clamp(18px,1.9vw,21px);color:var(--rose);line-height:1.25}
 .acc-t span{font-size:15px;color:var(--soft)}
-.acc-ic{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:999px;background:var(--rose);color:#FFF9F3;font-weight:700;font-size:15px;white-space:nowrap}
-.acc.open .acc-ic{background:transparent;color:var(--rose);border:2px solid var(--rose)}
+.acc-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--rose);color:var(--rose);font-size:22px;font-weight:500;line-height:1}
+.acc.open .acc-ic{background:var(--rose);color:#FFF9F3}
+.story.acc.open .acc-bar{background:#FBF7F1;border-radius:16px;padding:16px 20px;border:0}
 /* share */
 .share-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
 .card .share-row{margin-top:auto;padding-top:6px}
@@ -444,7 +446,7 @@ document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3
   checkin:['The Herehold Monthly Check-In','One gentle email a month, only if you want it'],
   contact:['Contact us','Send a message or email Herehold directly']};
  const ALIAS={'review-form':'reviews'};
- function setOpen(sec,open){sec.classList.toggle('open',open);const b=sec.querySelector('.acc-bar');b.setAttribute('aria-expanded',open);b.querySelector('.acc-ic').textContent=open?'Close \u2212':'Open +';}
+ function setOpen(sec,open){sec.classList.toggle('open',open);const b=sec.querySelector('.acc-bar');b.setAttribute('aria-expanded',open);b.querySelector('.acc-ic').textContent=open?'\u2212':'+';}
  Object.keys(ACC).forEach(id=>{
   const sec=document.getElementById(id); if(!sec) return; sec.classList.add('acc');
   const b=document.createElement('button'); b.type='button'; b.className='acc-bar'; b.setAttribute('aria-controls',id);
@@ -453,6 +455,7 @@ document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3
   sec.prepend(b);
   setOpen(sec,false);
  });
+ {const sh=document.getElementById('shop'); if(sh){const d=document.createElement('div'); d.className='acc-intro'; d.innerHTML='<p>Take a look around. Open whatever you need.</p>'; sh.before(d);}}
  function route(){
   const target=decodeURIComponent(location.hash.slice(1)); const id=ALIAS[target]||target;
   if(!Object.prototype.hasOwnProperty.call(ACC,id)) return;
