@@ -216,7 +216,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 
 <section class="band" id="shop">
 <div class="wrap">
-<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>The Herehold shop</h2><p>All five guides are live, plus the bundle that brings them together for the best value. Each guide tackles a single everyday struggle.</p></div></div>
+<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>The Herehold shop</h2><p>Six guides are live, including our newest, Still With Me, plus the bundle that brings the first five together for the best value. Each guide tackles a single everyday struggle.</p></div></div>
 <div class="grid3" id="products"></div>
 <p class="note" style="margin-top:18px">The shop is open on Gumroad at <a href="https://herehold.gumroad.com/">herehold.gumroad.com</a>. Every guide is an instant digital download, and all sales are final. Questions? Email <a href="mailto:herehold@herehold.com"><b>herehold@herehold.com</b></a>. Don’t see what you need? <a href="#request"><b>Request your next guide</b></a>.</p>
 </div>
@@ -271,7 +271,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <div style="display:grid;gap:22px">
 <div><p class="big">$25K–$50K</p><p style="color:var(--soft)">Pre-seed angel round, 2026. Proposed as a SAFE or revenue-share, with terms set with an attorney.</p></div>
 <div class="hl">
-<div class="card"><h3>Ready to sell</h3><p>Five guides are finished and on sale at herehold.gumroad.com.</p></div>
+<div class="card"><h3>Ready to sell</h3><p>Six guides are finished and on sale at herehold.gumroad.com.</p></div>
 <div class="card"><h3>A full line</h3><p>The full line is built, including the $27 bundle.</p></div>
 <div class="card"><h3>High margins</h3><p>Digital downloads keep about 84–93% of each sale, depending on where it sells.</p></div>
 <div class="card"><h3>Room to grow</h3><p>A $7/month membership next, and a companion app in year two.</p></div>
@@ -316,7 +316,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <input type="radio" id="st2" name="rating" value="2 stars"><label for="st2" title="2 stars">★<span class="hp">2 stars</span></label>
 <input type="radio" id="st1" name="rating" value="1 star"><label for="st1" title="1 star">★<span class="hp">1 star</span></label>
 </div></fieldset>
-<label>Which guide?<select name="guide"><option>The Overthinking Survival Guide</option><option>The Life-Reset Planner</option><option>The Boundary-Setting Text Message Pack</option><option>The Self-Worth Journal</option><option>The 30-Day Personal Reset Challenge</option><option>The Ultimate Emotional Organization Bundle</option><option>Herehold in general</option></select></label>
+<label>Which guide?<select name="guide"><option>The Overthinking Survival Guide</option><option>The Life-Reset Planner</option><option>The Boundary-Setting Text Message Pack</option><option>The Self-Worth Journal</option><option>The 30-Day Personal Reset Challenge</option><option>Still With Me</option><option>The Ultimate Emotional Organization Bundle</option><option>Herehold in general</option></select></label>
 <label>Your review<textarea name="review" placeholder="What helped? What could be better?" required></textarea></label>
 <label>Your first name (or initials)<input type="text" name="name" autocomplete="given-name"></label>
 <label>Your email (optional, never shown)<input type="email" name="email" autocomplete="email"></label>
@@ -429,6 +429,7 @@ const products=[
  {n:'The Boundary-Setting Text Message Pack',p:'$9',s:'On sale',d:'83 ready-to-copy messages for saying no, taking space and setting boundaries with family, friends, dating, work and caregiving.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/BoundarSettingTextMessagePac'},
  {n:'The Self-Worth Journal',p:'$12',s:'On sale',d:'A gentle, fillable journal for noticing your strengths and speaking to yourself with more kindness.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/self_worth_journa'},
  {n:'The 30-Day Personal Reset Challenge',p:'$17',s:'On sale',d:'An 85-page fillable workbook: one small step and one honest check-in a day for 30 days, with a daily tracker and your own reset plan.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/30DayPersonalResetChallenge'},
+ {n:'Still With Me',p:'$12',s:'New',d:'A 33-page fillable grief workbook for every kind of loss: a death, a breakup, a career, a home, a dream, or who you used to be.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/StillWithMe'},
  {n:'The Ultimate Emotional Organization Bundle',p:'$27',s:'Best value',d:'The full Herehold collection in one place, for the best value: all five guides, $50 separately.',f:'Save $23 · instant download',u:'https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle'}
 ];
 document.getElementById('products').innerHTML=products.map((x,i)=>`<article class="card prod${i?'':' feature'}"><div class="top"><span class="price">${x.p}</span><span class="status${x.u?' ready':''}">${x.s}</span></div><h3>${x.n}</h3><p>${x.d}</p><p class="foot">${x.f}</p>${x.u?`<a class="btn" href="${x.u}">Buy on Gumroad · ${x.p}</a>`:''}</article>`).join('');
@@ -449,7 +450,7 @@ document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3
 (function(){
  {const st=document.getElementById('story'), sh=document.getElementById('shop'); if(st&&sh) sh.before(st);}
  const ACC={
-  shop:['The Herehold shop','Six guides and the full bundle, from $5'],
+  shop:['The Herehold shop','Six guides and a bundle, from $5'],
   inside:['Inside The Overthinking Survival Guide','A peek at the pages and what you\u2019ll work through'],
   why:['Designed to keep your mind on the page','Why the guides look and feel the way they do'],
   investors:['For investors and early backers','Our first angel round and where it goes'],
