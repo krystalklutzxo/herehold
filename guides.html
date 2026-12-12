@@ -191,6 +191,16 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 @media (max-width:720px){.hero,.inside,.why,.inv,.contact{grid-template-columns:minmax(0,1fr)}.links a:not(.keep){display:none}.why .shot{order:2}}
 @media (max-width:600px){.grid3,.hl{grid-template-columns:minmax(0,1fr)}.stack{height:360px}.pages img:nth-child(2){transform:none}.head{grid-template-columns:28px minmax(0,1fr)}.bloom{width:28px;height:28px}}
 @media (prefers-reduced-motion:no-preference){.stack img{transition:transform .5s ease}.stack:hover .a{transform:rotate(-10deg) translateX(-8px)}.stack:hover .b{transform:rotate(9deg) translateX(8px)}}
+
+/* reader reviews */
+.rv-empty{max-width:760px;display:grid;gap:14px;padding:24px 26px;border:2px dashed rgba(160,106,114,.45);border-radius:20px;background:rgba(255,255,255,.5)}
+.rv-empty .rv-big{font-family:'Anton',Impact,sans-serif;font-size:26px;text-transform:uppercase;color:var(--rose);line-height:1.1}
+.rv-empty p{color:var(--soft)}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.rv-card{margin:0;display:flex;flex-direction:column;gap:12px;padding:22px;border:2px solid var(--line);border-radius:18px;background:rgba(255,255,255,.55)}
+.rv-card blockquote{margin:0;font-size:17px;line-height:1.55}
+.rv-card figcaption{font-size:14px;color:var(--soft);margin-top:auto}
+.rv-stars{color:var(--camel);font-size:20px;letter-spacing:2px}.rv-stars .rv-off{color:rgba(190,159,117,.3)}
 </style>
 <style>
 .jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:28px}
@@ -306,6 +316,13 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 </div>
 </section>
 
+<section class="band" id="what-readers-say" aria-labelledby="wrs-h">
+<div class="wrap">
+<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2 id="wrs-h">What readers say</h2><p>Real reviews from real Herehold readers, shared with their permission.</p></div></div>
+<div data-reviews></div>
+</div>
+</section>
+
 <section class="band alt sheen" id="bundle" aria-labelledby="bundle-h">
 <div class="wrap bundle-cta">
 <div style="display:flex;flex-direction:column;gap:18px">
@@ -329,5 +346,6 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
  if(!c||!/^[A-Z0-9_-]{2,40}$/.test(c))return;
  document.querySelectorAll('a[href*="herehold.gumroad.com/l/"]').forEach(function(a){var m=a.href.match(/^(https:\/\/herehold\.gumroad\.com\/l\/[^\/?#]+)/);if(m)a.href=m[1]+'/'+encodeURIComponent(c);});})();
 </script>
+<script src="reviews.js" defer></script>
 </body>
 </html>
