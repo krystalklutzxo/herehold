@@ -72,6 +72,9 @@ p{margin:0}
 .price{font-family:'Anton',Impact,sans-serif;font-size:34px;color:var(--rose);line-height:1;white-space:nowrap}
 .status{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap;background:rgba(190,159,117,.2);color:#6E5634}
 .status.ready{background:var(--sage);color:#FFF9F3}
+.prod .pimg{display:block;margin:-8px -8px 6px;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(90,70,70,.14)}
+.prod .pimg img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .4s ease}
+.prod .pimg:hover img{transform:scale(1.03)}
 .prod .foot{margin-top:auto;font-size:14px;color:var(--sage);font-weight:700}
 .prod.feature{border-color:var(--rose)}
 /* inside the guide */
@@ -235,7 +238,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 
 <section class="band" id="shop">
 <div class="wrap">
-<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>The Herehold shop</h2><p>Six guides are live, including our newest, Still With Me, plus the bundle that brings the first five together for the best value. Each guide tackles a single everyday struggle.</p></div></div>
+<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>The Herehold shop</h2><p>Six guides are live, including our newest, Still With Me, plus the bundle that brings the first five together for the best value, and a free 5-minute reset to start with. Each guide tackles a single everyday struggle.</p></div></div>
 <div class="grid3" id="products"></div>
 <p class="note" style="margin-top:18px">The shop is open on Gumroad at <a href="https://herehold.gumroad.com/">herehold.gumroad.com</a>. Every guide is an instant digital download, and all sales are final. Questions? Email <a href="mailto:herehold@herehold.com"><b>herehold@herehold.com</b></a>. Don’t see what you need? <a href="#request"><b>Request your next guide</b></a>. New here? <a href="#free-reset"><b>Try the 5-Minute Reset free</b></a>.</p>
 </div>
@@ -443,15 +446,16 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <script>
 {
 const products=[
- {n:'The Overthinking Survival Guide',p:'$7',s:'On sale',d:'Quiet the mental noise, fact-check your assumptions and build a personal plan for spiraling moments.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/TheOverthinkingSurvivalGuide'},
- {n:'The Life-Reset Planner',p:'$5',s:'On sale',d:'A 31-page fillable planner: a life audit, brain dump, daily, weekly and monthly resets, a money reset and a low-energy plan.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/liferesetplanner'},
- {n:'The Boundary-Setting Text Message Pack',p:'$9',s:'On sale',d:'83 ready-to-copy messages for saying no, taking space and setting boundaries with family, friends, dating, work and caregiving.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/BoundarSettingTextMessagePac'},
- {n:'The Self-Worth Journal',p:'$12',s:'On sale',d:'A gentle, fillable journal for noticing your strengths and speaking to yourself with more kindness.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/self_worth_journa'},
- {n:'The 30-Day Personal Reset Challenge',p:'$17',s:'On sale',d:'An 85-page fillable workbook: one small step and one honest check-in a day for 30 days, with a daily tracker and your own reset plan.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/30DayPersonalResetChallenge'},
- {n:'Still With Me',p:'$12',s:'New',d:'A 33-page fillable grief workbook for every kind of loss: a death, a breakup, a career, a home, a dream, or who you used to be.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/StillWithMe'},
- {n:'The Ultimate Emotional Organization Bundle',p:'$27',s:'Best value',d:'The full Herehold collection in one place, for the best value: all five guides, $50 separately.',f:'Save $23 · instant download',u:'https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle'}
+ {i:'overthinking-survival-guide',n:'The Overthinking Survival Guide',p:'$7',s:'On sale',d:'Quiet the mental noise, fact-check your assumptions and build a personal plan for spiraling moments.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/TheOverthinkingSurvivalGuide'},
+ {i:'life-reset-planner',n:'The Life-Reset Planner',p:'$5',s:'On sale',d:'A 31-page fillable planner: a life audit, brain dump, daily, weekly and monthly resets, a money reset and a low-energy plan.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/liferesetplanner'},
+ {i:'boundary-text-message-pack',n:'The Boundary-Setting Text Message Pack',p:'$9',s:'On sale',d:'83 ready-to-copy messages for saying no, taking space and setting boundaries with family, friends, dating, work and caregiving.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/BoundarSettingTextMessagePac'},
+ {i:'self-worth-journal',n:'The Self-Worth Journal',p:'$12',s:'On sale',d:'A gentle, fillable journal for noticing your strengths and speaking to yourself with more kindness.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/self_worth_journa'},
+ {i:'30-day-personal-reset-challenge',n:'The 30-Day Personal Reset Challenge',p:'$17',s:'On sale',d:'An 85-page fillable workbook: one small step and one honest check-in a day for 30 days, with a daily tracker and your own reset plan.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/30DayPersonalResetChallenge'},
+ {i:'still-with-me',n:'Still With Me',p:'$12',s:'New',d:'A 33-page fillable grief workbook for every kind of loss: a death, a breakup, a career, a home, a dream, or who you used to be.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/StillWithMe'},
+ {i:'ultimate-emotional-organization-bundle',n:'The Ultimate Emotional Organization Bundle',p:'$27',s:'Best value',d:'The full Herehold collection in one place, for the best value: all five guides, $50 separately.',f:'Save $23 · instant download',u:'https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle'},
+ {i:'5-minute-reset-free',n:'The 5-Minute Reset',p:'Free',s:'Free',d:'Two calm, fillable pages from The Overthinking Survival Guide for the moment your thoughts start spiraling.',f:'Free download on Gumroad',u:'https://herehold.gumroad.com/l/5MinuteReset'}
 ];
-document.getElementById('products').innerHTML=products.map((x,i)=>`<article class="card prod${i?'':' feature'}"><div class="top"><span class="price">${x.p}</span><span class="status${x.u?' ready':''}">${x.s}</span></div><h3>${x.n}</h3><p>${x.d}</p><p class="foot">${x.f}</p>${x.u?`<a class="btn" href="${x.u}">Buy on Gumroad · ${x.p}</a>`:''}</article>`).join('');
+document.getElementById('products').innerHTML=products.map((x,i)=>`<article class="card prod${i?'':' feature'}">${x.i?`<a class="pimg" href="${x.u}" tabindex="-1" aria-hidden="true"><img src="images/gumroad/herehold-${x.i}-thumbnail-600.webp" alt="" width="600" height="600" loading="lazy"></a>`:''}<div class="top"><span class="price">${x.p}</span><span class="status${x.u?' ready':''}">${x.s}</span></div><h3>${x.n}</h3><p>${x.d}</p><p class="foot">${x.f}</p>${x.u?`<a class="btn" href="${x.u}">${x.p==='Free'?'Get it free':'Buy on Gumroad · '+x.p}</a>`:''}</article>`).join('');
 const uses=[['Marketing & content',40,'$20K'],['New products',20,'$10K'],['Founder time',20,'$10K'],['Business setup & legal',8,'$4K'],['Tools & platforms',6,'$3K'],['Reserve',6,'$3K']];
 document.getElementById('uses').innerHTML=uses.map(u=>`<div class="use"><span>${u[0]}</span><b>${u[2]} · ${u[1]}%</b><span class="bar"><i style="width:${u[1]*2.5}%"></i></span></div>`).join('');
 const ways=[
@@ -469,7 +473,7 @@ document.getElementById('ways').innerHTML=ways.map((w,i)=>`<div class="card"><h3
 (function(){
  {const st=document.getElementById('story'), sh=document.getElementById('shop'); if(st&&sh) sh.before(st);}
  const ACC={
-  shop:['The Herehold shop','Six guides and a bundle, from $5'],
+  shop:['The Herehold shop','Six guides, a bundle and a free reset'],
   inside:['Inside The Overthinking Survival Guide','A peek at the pages and what you\u2019ll work through'],
   why:['Designed to keep your mind on the page','Why the guides look and feel the way they do'],
   investors:['For investors and early backers','Our first angel round and where it goes'],
