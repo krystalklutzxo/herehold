@@ -75,6 +75,13 @@ p{margin:0}
 .prod .pimg{display:block;margin:-8px -8px 6px;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(90,70,70,.14)}
 .prod .pimg img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;transition:transform .4s ease}
 .prod .pimg:hover img{transform:scale(1.03)}
+.promo-code{display:grid;gap:8px;max-width:560px;margin:0 0 26px;padding:18px 20px;border:2px dashed rgba(160,106,114,.45);border-radius:18px;background:rgba(255,255,255,.5)}
+.promo-code label{font-weight:700;color:var(--rose)}
+.pc-row{display:flex;gap:10px;flex-wrap:wrap}
+.pc-row input{flex:1 1 180px;font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:rgba(255,255,255,.8)}
+.pc-row input:focus{outline:3px solid var(--sage);outline-offset:1px;border-color:var(--sage)}
+.pc-msg{font-size:14px;color:var(--soft)}
+.pc-msg.ok{color:var(--sage);font-weight:700}
 .prod .foot{margin-top:auto;font-size:14px;color:var(--sage);font-weight:700}
 .prod.feature{border-color:var(--rose)}
 /* inside the guide */
@@ -239,6 +246,11 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <section class="band" id="shop">
 <div class="wrap">
 <div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>The Herehold shop</h2><p>Six guides are live, including our newest, Still With Me, plus the bundle that brings the first five together for the best value, and a free 5-minute reset to start with. Each guide tackles a single everyday struggle.</p></div></div>
+<form class="promo-code" id="promo-code" novalidate>
+<label for="dc-input">Have a discount code?</label>
+<div class="pc-row"><input id="dc-input" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code" maxlength="40" aria-describedby="dc-msg"><button type="submit" class="btn">Apply</button><button type="button" class="btn ghost" id="dc-clear" hidden>Remove</button></div>
+<p class="pc-msg" id="dc-msg" role="status" aria-live="polite">Codes are checked at Gumroad checkout. You can also type one there.</p>
+</form>
 <div class="grid3" id="products"></div>
 <p class="note" style="margin-top:18px">The shop is open on Gumroad at <a href="https://herehold.gumroad.com/">herehold.gumroad.com</a>. Every guide is an instant digital download, and all sales are final. Questions? Email <a href="mailto:herehold@herehold.com"><b>herehold@herehold.com</b></a>. Don’t see what you need? <a href="#request"><b>Request your next guide</b></a>. New here? <a href="#free-reset"><b>Try the 5-Minute Reset free</b></a>.</p>
 </div>
@@ -526,6 +538,32 @@ document.addEventListener('click',async e=>{
  try{await navigator.clipboard.writeText(url);say('Link copied! Paste it anywhere.');}
  catch(err){window.prompt('Copy this link to share Herehold:',url);}
 });
+</script>
+<script>
+(function(){
+ var KEY='hh_discount_code', form=document.getElementById('promo-code'); if(!form) return;
+ var input=document.getElementById('dc-input'), msg=document.getElementById('dc-msg'), clear=document.getElementById('dc-clear');
+ var DEFAULT=msg.textContent;
+ function links(){return Array.prototype.slice.call(document.querySelectorAll('a[href*="herehold.gumroad.com/l/"]'));}
+ function apply(code){
+  links().forEach(function(a){
+   if(!a.dataset.base){var m=a.href.match(/^(https:\/\/herehold\.gumroad\.com\/l\/[^\/?#]+)/); if(!m) return; a.dataset.base=m[1];}
+   a.href=code? a.dataset.base+'/'+encodeURIComponent(code) : a.dataset.base;
+  });
+  if(code){msg.textContent='Code '+code+' will be added when you open any guide. Gumroad applies it at checkout if it’s valid for that guide.';msg.className='pc-msg ok';clear.hidden=false;input.value=code;}
+  else{msg.textContent=DEFAULT;msg.className='pc-msg';clear.hidden=true;}
+ }
+ function save(code){try{code?localStorage.setItem(KEY,code):localStorage.removeItem(KEY);}catch(e){}}
+ form.addEventListener('submit',function(e){e.preventDefault();var c=(input.value||'').trim().replace(/\s+/g,'').toUpperCase();
+  if(!c){apply('');save('');return;}
+  if(!/^[A-Z0-9_-]{2,40}$/.test(c)){msg.textContent='Codes use only letters, numbers, dashes and underscores.';msg.className='pc-msg';return;}
+  save(c);apply(c);});
+ clear.addEventListener('click',function(){input.value='';save('');apply('');input.focus();});
+ var urlCode=new URLSearchParams(location.search).get('code'), saved=null;
+ try{saved=localStorage.getItem(KEY);}catch(e){}
+ var start=(urlCode||saved||'').trim().toUpperCase();
+ if(start && /^[A-Z0-9_-]{2,40}$/.test(start)){ if(urlCode) save(start); setTimeout(function(){apply(start);},0); }
+})();
 </script>
 </body>
 </html>
