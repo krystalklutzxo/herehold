@@ -201,6 +201,12 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 .rv-card blockquote{margin:0;font-size:17px;line-height:1.55}
 .rv-card figcaption{font-size:14px;color:var(--soft);margin-top:auto}
 .rv-stars{color:var(--camel);font-size:20px;letter-spacing:2px}.rv-stars .rv-off{color:rgba(190,159,117,.3)}
+
+.acc-tools{display:flex;justify-content:flex-end;gap:10px;max-width:980px;margin:0 auto;padding:24px max(5vw,16px) 4px}
+.acc-tools .btn{min-height:40px;padding:8px 18px;font-size:15px}
+.acc-price{font-family:'Anton',Impact,sans-serif;font-weight:400;color:var(--sage);margin-left:6px;letter-spacing:.02em}
+section.guide.acc:not(.open) + section.guide.acc .acc-bar{border-top:0}
+section.guide.acc:first-of-type .acc-bar{border-top:1px solid var(--line)}
 </style>
 <style>
 .jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:28px}
@@ -232,7 +238,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <div class="wrap">
 <p class="hand">Take a look inside.</p>
 <h1 style="margin-top:8px">Inside the guides</h1>
-<p class="lead" style="margin-top:16px">Real pages from every Herehold guide, so you know exactly what you’re getting before you buy. Each one is an instant download you can type into on a tablet or print.</p>
+<p class="lead" style="margin-top:16px">Real pages from every Herehold guide, so you know exactly what you’re getting before you buy. Tap a guide to open it. Each one is an instant download you can type into on a tablet or print.</p>
 <nav class="jump" aria-label="Jump to a guide"><a class="jchip" href="#overthinking"><img src="images/gumroad/herehold-overthinking-survival-guide-thumbnail-600.webp" alt="" width="600" height="600" loading="lazy"><span>The Overthinking Survival Guide</span></a><a class="jchip" href="#life-reset"><img src="images/gumroad/herehold-life-reset-planner-thumbnail-600.webp" alt="" width="600" height="600" loading="lazy"><span>The Life-Reset Planner</span></a><a class="jchip" href="#boundaries"><img src="images/gumroad/herehold-boundary-text-message-pack-thumbnail-600.webp" alt="" width="600" height="600" loading="lazy"><span>The Boundary-Setting Text Message Pack</span></a><a class="jchip" href="#self-worth"><img src="images/gumroad/herehold-self-worth-journal-thumbnail-600.webp" alt="" width="600" height="600" loading="lazy"><span>The Self-Worth Journal</span></a><a class="jchip" href="#30-day"><img src="images/gumroad/herehold-30-day-personal-reset-challenge-thumbnail-600.webp" alt="" width="600" height="600" loading="lazy"><span>The 30-Day Personal Reset Challenge</span></a><a class="jchip" href="#still-with-me"><img src="images/gumroad/herehold-still-with-me-thumbnail-600.webp" alt="" width="600" height="600" loading="lazy"><span>Still With Me</span></a><a class="jchip" href="#free-reset"><img src="images/gumroad/herehold-5-minute-reset-free-thumbnail-600.webp" alt="" width="600" height="600" loading="lazy"><span>The 5-Minute Reset</span></a></nav>
 </div>
 </header>
@@ -347,5 +353,30 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
  document.querySelectorAll('a[href*="herehold.gumroad.com/l/"]').forEach(function(a){var m=a.href.match(/^(https:\/\/herehold\.gumroad\.com\/l\/[^\/?#]+)/);if(m)a.href=m[1]+'/'+encodeURIComponent(c);});})();
 </script>
 <script src="reviews.js" defer></script>
+<script>
+(function(){
+ var secs=[].slice.call(document.querySelectorAll('section.guide'));
+ function setOpen(sec,open){sec.classList.toggle('open',open);var b=sec.querySelector('.acc-bar');b.setAttribute('aria-expanded',open);b.querySelector('.acc-ic').textContent=open?'−':'+';}
+ secs.forEach(function(sec,i){
+  sec.classList.add('acc');
+  var h=sec.querySelector('h2'), hook=sec.querySelector('.head p'), price=sec.querySelector('.btn'), chips=[].slice.call(sec.querySelectorAll('.facts .chip')).map(function(c){return c.textContent}).join(' · ');
+  var pr=(price&&price.textContent.indexOf('$')>-1)?price.textContent.replace(/.*(\$\d+).*/,'$1'):'Free';
+  var b=document.createElement('button'); b.type='button'; b.className='acc-bar'; b.setAttribute('aria-controls',sec.id);
+  b.innerHTML='<span class="acc-t"><b>'+h.textContent+' <span class="acc-price">'+pr+'</span></b><span>'+(hook?hook.textContent:'')+' '+(chips?'· '+chips:'')+'</span></span><span class="acc-ic"></span>';
+  b.addEventListener('click',function(){setOpen(sec,!sec.classList.contains('open'));});
+  sec.prepend(b); setOpen(sec,false);
+ });
+ if(secs.length){var first=secs[0]; var all=document.createElement('div'); all.className='acc-tools';
+  all.innerHTML='<button type="button" class="btn ghost sm-all" data-all="open">Open all</button><button type="button" class="btn ghost sm-all" data-all="close">Close all</button>';
+  first.before(all);
+  all.addEventListener('click',function(e){var t=e.target.closest('[data-all]');if(!t)return;var o=t.getAttribute('data-all')==='open';secs.forEach(function(s){setOpen(s,o)});});}
+ function route(){var id=decodeURIComponent(location.hash.slice(1));var sec=document.getElementById(id);
+  if(sec&&sec.classList.contains('guide')){setOpen(sec,true);requestAnimationFrame(function(){sec.scrollIntoView();});}}
+ window.addEventListener('hashchange',route); route();
+ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+  if(id==='top'){var g=a.closest('section.guide');if(g)setOpen(g,false);}
+  if(location.hash==='#'+id){var s=document.getElementById(id);if(s&&s.classList.contains('guide')){e.preventDefault();route();}}});
+})();
+</script>
 </body>
 </html>
