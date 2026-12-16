@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Herehold · Calm tools for overthinking minds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+/* ---------- Tokens: Herehold light (warm paper) ---------- */
+:root{
+  --bg:#F4ECE2; --bg2:#EEE3D7; --paper:#FBF7F1;
+  --ink:#3A3532; --soft:#5A524D; --line:#DCCDBB;
+  --rose:#A06A72; --deep:#7E4F57; --sage:#5F7468; --camel:#BE9F75;
+  --accent:var(--deep); --accent-ink:#FBF7F1;
+  --shadow:0 1px 2px rgba(58,53,50,.06),0 10px 30px -12px rgba(126,79,87,.25);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  --r:22px;
+}
+/* ---------- Tokens: Herehold dark (candlelit plum) ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1E1A1B; --bg2:#262022; --paper:#2D2628;
+    --ink:#F1E8DE; --soft:#C9BCB0; --line:#43393B;
+    --rose:#D9A3AB; --deep:#E4B3BA; --sage:#9DB5A7; --camel:#D6BC94;
+    --accent:#E4B3BA; --accent-ink:#2A1F22;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.7);
+  }
+}
+/* Manual switch (CSS only): flips whichever mode the device prefers */
+:root:has(#mode:checked){
+  --bg:#1E1A1B; --bg2:#262022; --paper:#2D2628;
+  --ink:#F1E8DE; --soft:#C9BCB0; --line:#43393B;
+  --rose:#D9A3AB; --deep:#E4B3BA; --sage:#9DB5A7; --camel:#D6BC94;
+  --accent:#E4B3BA; --accent-ink:#2A1F22;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px -14px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:has(#mode:checked){
+    --bg:#F4ECE2; --bg2:#EEE3D7; --paper:#FBF7F1;
+    --ink:#3A3532; --soft:#5A524D; --line:#DCCDBB;
+    --rose:#A06A72; --deep:#7E4F57; --sage:#5F7468; --camel:#BE9F75;
+    --accent:#7E4F57; --accent-ink:#FBF7F1;
+    --shadow:0 1px 2px rgba(58,53,50,.06),0 10px 30px -12px rgba(126,79,87,.25);
+    color-scheme:light;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-visible{outline:3px solid var(--camel);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em}
+.hand{font-family:var(--hand);font-weight:600;color:var(--rose);font-size:1.5em;line-height:1}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.75em 1.4em;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:700 15px/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:var(--accent);color:var(--accent-ink)}
+
+/* ---------- Top bar ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 24px/1 var(--serif)}
+.brand b{color:var(--rose);font-weight:600}
+.brand svg{width:34px;height:34px}
+.mode{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:500 14px/1 var(--sans);color:var(--soft);padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);user-select:none}
+.mode .knob{width:34px;height:20px;border-radius:999px;background:var(--bg2);position:relative;border:1px solid var(--line)}
+.mode .knob::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--accent);transition:transform .25s}
+#mode:checked ~ .page .mode .knob::after{transform:translateX(14px)}
+#mode:focus-visible ~ .page .mode{outline:3px solid var(--camel);outline-offset:3px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:40px 0 90px}
+.hero h1{font-size:clamp(40px,6.4vw,76px)}
+.hero h1 em{font-style:italic;color:var(--rose);font-weight:500}
+.hero p.lede{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:34em;margin:22px 0 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .tag{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--soft);font-size:14px;list-style:none;padding:0}
+.hero .tag li::before{content:"✿";color:var(--camel);margin-right:8px}
+.held{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.held .disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--paper),var(--bg2) 70%);box-shadow:var(--shadow)}
+.held img{position:absolute;inset:14%;width:72%;height:72%;object-fit:cover;border-radius:18px;transform:rotate(-4deg);box-shadow:var(--shadow);border:6px solid var(--paper);background:var(--bg2)}
+.held .note{position:absolute;right:0;bottom:6%;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);transform:rotate(3deg);font-family:var(--hand);font-size:24px;color:var(--deep);line-height:1.1;max-width:62%}
+
+/* ---------- Vine: the brand's guide line, blooming beside each section ---------- */
+.vine{position:relative;padding-left:56px}
+.vine::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:linear-gradient(var(--sage),var(--camel) 60%,transparent);opacity:.55;border-radius:2px}
+.bloom{position:relative}
+.bloom::before{content:"";position:absolute;left:-46px;top:.35em;width:18px;height:18px;border-radius:50% 50% 50% 0;background:var(--rose);transform:rotate(-45deg);box-shadow:0 0 0 6px var(--bg)}
+section{padding:70px 0}
+.head{max-width:40em;margin-bottom:36px}
+.head h2{font-size:clamp(30px,4vw,46px);margin:10px 0 12px}
+.head p{color:var(--soft);margin:0}
+
+/* ---------- Free reset ---------- */
+.free{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow)}
+.free img{width:132px;height:132px;border-radius:16px;object-fit:cover;background:var(--bg2)}
+.free h3{font-size:26px;margin:6px 0 6px}
+.free p{margin:0;color:var(--soft)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.steps li{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--bg2);color:var(--soft)}
+
+/* ---------- Shop ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .img{display:block;aspect-ratio:1;background:var(--bg2);overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .img img{transform:scale(1.03)}
+.card .body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
+.card .meta{display:flex;justify-content:space-between;align-items:center}
+.price{font:600 22px/1 var(--serif);color:var(--deep)}
+.pill{font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--bg2);color:var(--sage)}
+.pill.new{background:var(--rose);color:var(--paper)}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--soft);font-size:15px;flex:1}
+.card .btn{margin-top:8px;align-self:flex-start}
+.card.bundle{grid-column:span 3;display:grid;grid-template-columns:1.2fr 1fr;background:linear-gradient(135deg,var(--paper),var(--bg2))}
+.card.bundle .img{aspect-ratio:16/9;height:100%}
+.card.bundle .img img{object-fit:contain;background:var(--bg2)}
+.card.bundle .body{padding:38px;justify-content:center}
+.card.bundle h3{font-size:clamp(26px,3vw,36px)}
+.save{font-family:var(--hand);font-size:26px;color:var(--rose)}
+
+/* ---------- Design promise ---------- */
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;padding:0;margin:0}
+.promise li{padding:26px;border-radius:var(--r);border:1px dashed var(--camel)}
+.promise h3{font-size:20px;margin-bottom:8px}
+.promise p{margin:0;color:var(--soft);font-size:15px}
+
+/* ---------- Founder ---------- */
+.founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.founder blockquote{margin:0;font:500 clamp(24px,2.8vw,32px)/1.3 var(--serif);color:var(--deep)}
+.founder p{color:var(--soft);margin:0 0 14px}
+.sign{font-family:var(--hand);font-size:28px;color:var(--rose)}
+
+/* ---------- Email signup ---------- */
+.signup{background:var(--deep);color:var(--accent-ink);border-radius:calc(var(--r) + 8px);padding:clamp(30px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+:root:has(#mode:checked) .signup{background:var(--paper);color:var(--ink)}
+@media (prefers-color-scheme:dark){.signup{background:var(--paper);color:var(--ink)} :root:has(#mode:checked) .signup{background:var(--deep);color:var(--accent-ink)}}
+.signup::after{content:"";position:absolute;width:320px;height:320px;right:-90px;top:-110px;border-radius:50%;background:var(--rose);opacity:.25}
+.signup h2{font-size:clamp(28px,3.6vw,42px);margin:8px 0 12px}
+.signup p{margin:0;opacity:.85}
+.signup .eyebrow{color:inherit;opacity:.75}
+.signup form{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
+.field{display:flex;gap:10px;flex-wrap:wrap}
+.field input{flex:1 1 220px;min-height:52px;border-radius:999px;border:1.5px solid transparent;padding:0 20px;font:400 16px var(--sans);background:var(--bg);color:var(--ink)}
+.field input::placeholder{color:var(--soft)}
+.signup .btn{background:var(--camel);border-color:var(--camel);color:#2A1F22;min-height:52px}
+.fine{font-size:13px;opacity:.75;margin:0}
+.msg{margin:0;font:600 26px/1.2 var(--hand);min-height:0}
+.msg:empty{display:none}
+
+/* ---------- Footer ---------- */
+footer{padding:60px 0 50px;color:var(--soft);font-size:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:var(--soft)}
+.care{margin-top:22px;font-size:13px;max-width:60em}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;gap:30px;padding-bottom:60px}
+  .held{max-width:360px;order:-1}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .card.bundle{grid-column:span 2;grid-template-columns:1fr}
+  .founder,.signup{grid-template-columns:1fr;gap:26px}
+  .free{grid-template-columns:auto 1fr}
+  .free .btn{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .vine{padding-left:34px}
+  .vine::before{left:8px}
+  .bloom::before{left:-33px;width:14px;height:14px;box-shadow:0 0 0 5px var(--bg)}
+  section{padding:50px 0}
+  .grid,.promise{grid-template-columns:1fr}
+  .card.bundle{grid-column:auto}
+  .card.bundle .body{padding:24px}
+  .free{grid-template-columns:1fr;padding:22px}
+  .free img{width:96px;height:96px}
+  .mode .label{display:none}
+  .hero .ctas .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="mode" class="sr" aria-label="Switch between light and dark mode">
+<div class="page">
+
+<header class="wrap top">
+  <a class="brand" href="https://herehold.gumroad.com/" aria-label="Herehold home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V19" stroke="#5F7468" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M20 26c-6 0-10-3-11-8 6 0 10 3 11 8zM20 26c6 0 10-3 11-8-6 0-10 3-11 8z" fill="#5F7468"/><path d="M20 20c-4-3-4-9 0-13 4 4 4 10 0 13z" fill="#A06A72"/></svg>
+    <span>here<b>hold</b></span>
+  </a>
+  <label class="mode" for="mode"><span class="label">Light / dark</span><span class="knob" aria-hidden="true"></span></label>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="hand">I’m here. I’m holding steady.</p>
+      <h1>Calm tools for <em>overthinking</em> minds.</h1>
+      <p class="lede">Beautifully designed, practical guides that help you quiet the mental noise, interrupt thought spirals and get back to yourself. Print them, or fill them in on a tablet.</p>
+      <div class="ctas">
+        <a class="btn" href="#shop">Browse the guides</a>
+        <a class="btn ghost" href="https://herehold.gumroad.com/l/5MinuteReset">Start free: the 5-Minute Reset</a>
+      </div>
+      <ul class="tag">
+        <li>Instant digital downloads</li>
+        <li>Fillable on a tablet</li>
+        <li>From $5</li>
+      </ul>
+    </div>
+    <div class="held" aria-hidden="true">
+      <div class="disc"></div>
+      <img src="https://herehold.com/images/gumroad/herehold-overthinking-survival-guide-thumbnail-600x600.png" alt="" width="600" height="600">
+      <div class="note">one small step, one page at a time</div>
+    </div>
+  </div>
+
+  <div class="wrap vine">
+
+    <section id="free" aria-labelledby="free-h">
+      <div class="free bloom">
+        <img src="https://herehold.com/images/gumroad/herehold-5-minute-reset-free-thumbnail-600x600.png" alt="The 5-Minute Reset cover" width="132" height="132" loading="lazy">
+        <div>
+          <span class="eyebrow">Start here · it’s free</span>
+          <h3 id="free-h">The 5-Minute Reset</h3>
+          <p>Two calm, fillable pages from The Overthinking Survival Guide, for the moment your thoughts start spiraling.</p>
+          <ul class="steps" aria-label="Five small steps, one per minute">
+            <li>Pause</li><li>Name it</li><li>Check the facts</li><li>Return to now</li><li>Choose your next move</li>
+          </ul>
+        </div>
+        <a class="btn" href="https://herehold.gumroad.com/l/5MinuteReset">Get it free</a>
+      </div>
+    </section>
+
+    <section id="shop" aria-labelledby="shop-h">
+      <div class="head bloom">
+        <span class="eyebrow">The shop</span>
+        <h2 id="shop-h">One guide for each everyday struggle</h2>
+        <p>Every guide is an instant digital download, in the same calm design: warm paper tones, a guide vine down each page and soft corner florals.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <a class="img" href="https://herehold.gumroad.com/l/TheOverthinkingSurvivalGuide" tabindex="-1" aria-hidden="true"><img src="https://herehold.com/images/gumroad/herehold-overthinking-survival-guide-thumbnail-600x600.png" alt="" width="600" height="600" loading="lazy"></a>
+          <div class="body">
+            <div class="meta"><span class="price">$7</span><span class="pill">Start here</span></div>
+            <h3>The Overthinking Survival Guide</h3>
+            <p>Quiet the mental noise, fact-check your assumptions and build a personal plan for spiraling moments.</p>
+            <a class="btn" href="https://herehold.gumroad.com/l/TheOverthinkingSurvivalGuide">Get the guide · $7</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="img" href="https://herehold.gumroad.com/l/StillWithMe" tabindex="-1" aria-hidden="true"><img src="https://herehold.com/images/gumroad/herehold-still-with-me-thumbnail-600x600.png" alt="" width="600" height="600" loading="lazy"></a>
+          <div class="body">
+            <div class="meta"><span class="price">$12</span><span class="pill new">New</span></div>
+            <h3>Still With Me</h3>
+            <p>A 33-page fillable grief workbook for every kind of loss: a death, a breakup, a career, a home, a dream, or who you used to be.</p>
+            <a class="btn" href="https://herehold.gumroad.com/l/StillWithMe">Get the workbook · $12</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="img" href="https://herehold.gumroad.com/l/30DayPersonalResetChallenge" tabindex="-1" aria-hidden="true"><img src="https://herehold.com/images/gumroad/herehold-30-day-personal-reset-challenge-thumbnail-600x600.png" alt="" width="600" height="600" loading="lazy"></a>
+          <div class="body">
+            <div class="meta"><span class="price">$17</span><span class="pill">85 pages</span></div>
+            <h3>The 30-Day Personal Reset Challenge</h3>
+            <p>One small step and one honest check-in a day for 30 days, with a daily tracker and your own reset plan.</p>
+            <a class="btn" href="https://herehold.gumroad.com/l/30DayPersonalResetChallenge">Start the challenge · $17</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="img" href="https://herehold.gumroad.com/l/self_worth_journa" tabindex="-1" aria-hidden="true"><img src="https://herehold.com/images/gumroad/herehold-self-worth-journal-thumbnail-600x600.png" alt="" width="600" height="600" loading="lazy"></a>
+          <div class="body">
+            <div class="meta"><span class="price">$12</span><span class="pill">Journal</span></div>
+            <h3>The Self-Worth Journal</h3>
+            <p>A gentle, fillable journal for noticing your strengths and speaking to yourself with more kindness.</p>
+            <a class="btn" href="https://herehold.gumroad.com/l/self_worth_journa">Get the journal · $12</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="img" href="https://herehold.gumroad.com/l/BoundarSettingTextMessagePac" tabindex="-1" aria-hidden="true"><img src="https://herehold.com/images/gumroad/herehold-boundary-text-message-pack-thumbnail-600x600.png" alt="" width="600" height="600" loading="lazy"></a>
+          <div class="body">
+            <div class="meta"><span class="price">$9</span><span class="pill">83 messages</span></div>
+            <h3>The Boundary-Setting Text Message Pack</h3>
+            <p>Ready-to-copy messages for saying no, taking space and setting boundaries with family, friends, dating, work and caregiving.</p>
+            <a class="btn" href="https://herehold.gumroad.com/l/BoundarSettingTextMessagePac">Get the pack · $9</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="img" href="https://herehold.gumroad.com/l/liferesetplanner" tabindex="-1" aria-hidden="true"><img src="https://herehold.com/images/gumroad/herehold-life-reset-planner-thumbnail-600x600.png" alt="" width="600" height="600" loading="lazy"></a>
+          <div class="body">
+            <div class="meta"><span class="price">$5</span><span class="pill">31 pages</span></div>
+            <h3>The Life-Reset Planner</h3>
+            <p>A life audit, brain dump, daily, weekly and monthly resets, a money reset and a low-energy plan.</p>
+            <a class="btn" href="https://herehold.gumroad.com/l/liferesetplanner">Get the planner · $5</a>
+          </div>
+        </article>
+
+        <article class="card bundle">
+          <a class="img" href="https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle" tabindex="-1" aria-hidden="true"><img src="https://herehold.com/images/gumroad/herehold-ultimate-emotional-organization-bundle-banner-1280x720.png" alt="" width="1280" height="720" loading="lazy"></a>
+          <div class="body">
+            <div class="meta"><span class="price">$27</span><span class="pill">Best value</span></div>
+            <h3>The Ultimate Emotional Organization Bundle</h3>
+            <p>The full Herehold collection in one place: the first five guides together, $50 if bought separately.</p>
+            <span class="save">save $23</span>
+            <a class="btn" href="https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle">Get the bundle · $27</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="design-h">
+      <div class="head bloom">
+        <span class="eyebrow">Made for tired minds</span>
+        <h2 id="design-h">Designed to keep your mind on the page</h2>
+      </div>
+      <ul class="promise">
+        <li><h3>A guide vine</h3><p>A single vine runs down every page and blooms beside each step, so you always know what to read next.</p></li>
+        <li><h3>Calm corners</h3><p>Florals stay in the corners and fade inward, framing the words instead of competing with them.</p></li>
+        <li><h3>Easy on tired eyes</h3><p>Warm paper tones, dark readable text and generous spacing, so a page never feels like one more thing to manage.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="founder-h">
+      <div class="founder bloom">
+        <div>
+          <span class="eyebrow" id="founder-h">A note from the founder</span>
+          <blockquote style="margin-top:14px">“Everything inside Herehold, I learned first-hand.”</blockquote>
+        </div>
+        <div>
+          <p>I’m a disabled woman, and I’ve lived through more hard and traumatic things than I could ever list here. I’m resilient, and the tools in these guides are why: quieting a racing mind, separating facts from fear, setting boundaries and finding my way back to myself on the hardest days.</p>
+          <p>I built Herehold so you don’t have to figure it all out alone. Every guide is easy to read, gentle to use and honest about what it is, with no subscription, no waiting list and no label.</p>
+          <p class="sign">With care, the Herehold founder</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="check-in" aria-labelledby="signup-h">
+      <div class="signup bloom">
+        <div>
+          <span class="eyebrow">The Herehold Monthly Check-In</span>
+          <h2 id="signup-h">A little reminder in your inbox.</h2>
+          <p>One thoughtful email a month: reflection prompts, gentle reminders, practical encouragement and the occasional note about new Herehold guides. No daily emails. No inbox overload.</p>
+        </div>
+        <form data-gumroad-follow>
+          <label class="sr" for="follow-email">Your email address</label>
+          <div class="field">
+            <input id="follow-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="btn" type="submit">Sign me up</button>
+          </div>
+          <p class="msg" data-gumroad-follow-message role="status" aria-live="polite"></p>
+          <p class="fine">The check-in is always your choice; buying a guide never signs you up. Unsubscribe anytime.</p>
+        </form>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="row">
+    <a class="brand" href="https://herehold.gumroad.com/" style="font-size:20px"><span>here<b>hold</b></span></a>
+    <nav aria-label="Herehold elsewhere">
+      <a href="https://herehold.com/" target="_blank" rel="noopener">herehold.com</a>
+      <a href="https://www.instagram.com/herehold_/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/share/19xBEDHGW8/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://x.com/herehold_" target="_blank" rel="noopener">X</a>
+      <a href="mailto:herehold@herehold.com">herehold@herehold.com</a>
+    </nav>
+  </div>
+  <p class="care">Herehold guides are educational self-reflection tools. They are not a substitute for mental health care, diagnosis or treatment. If you’re in crisis in the United States, call or text 988. Every guide is an instant digital download, and all sales are final. © 2026 Herehold</p>
+</footer>
+
+</div>
+</body>
+</html>
