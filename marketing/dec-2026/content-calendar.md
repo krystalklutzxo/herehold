@@ -17,7 +17,7 @@ Source: content.py (copy) · render.py + shoot.js (graphics) · build_kit.py (ki
 | Dec 26 | IG, FB, TikTok | Do a life audit before you plan 2027 | Useful | Life-Reset Planner $5 | ready |
 | Dec 27 | IG, FB, TikTok | Inside the 30-Day Reset Challenge | Proof | 30-Day Reset $17 | ready |
 | Dec 28 | IG, FB, TikTok | Skip the resolutions. Try a reset. | Useful | 30-Day Reset $17 | ready |
-| Dec 29 | IG, FB, TikTok | Everything for a gentler 2027 | Offer | Bundle $27 | ready |
+| Dec 29 | IG, FB, TikTok | Build a life that works with your body | Offer | Living Life on Your Terms, 20% off ($15.20) | ready |
 | Dec 30 | IG, FB, TikTok | A 7-day overthinking reset for January | Useful | Overthinking Survival Guide $7 | ready |
 
 Gap starting: Dec 31 — nothing drafted.
