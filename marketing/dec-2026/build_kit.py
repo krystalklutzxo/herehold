@@ -9,6 +9,7 @@ for d in DAYS:
     date = dt.date.fromisoformat(d['date']); tags = ' '.join(d['tags'])
     link = URL.get(d['product'] or 'shop', URL['shop'])
     fb = d['fb'] + ('\n' + link if d['product'] else '')
+    if d.get('fb_ps'): fb += '\n\n' + d['fb_ps']
     days.append(dict(id=d['date'], dow=date.strftime('%A'), md=date.strftime('%b %-d'), kind=d['kind'], title=d['title'],
         slides=[f"slides/{d['date']}/{i:02d}.jpg" for i in range(1, len(d['slides'])+1)],
         cap={'Instagram': d['ig'] + '\n\n' + tags, 'Facebook': fb + '\n\n' + ' '.join(d['tags'][:2]), 'TikTok': d['tt'] + ' ' + tags}))

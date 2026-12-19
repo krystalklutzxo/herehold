@@ -13,6 +13,7 @@ URL = {
     "planner": "https://herehold.gumroad.com/l/liferesetplanner",
     "reset30": "https://herehold.gumroad.com/l/30DayPersonalResetChallenge?code=FRESHSTART",
     "bundle": "https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle",
+    "living": "https://herehold.gumroad.com/l/LivingLifeOnYourTerms",
     "shop": "https://herehold.gumroad.com",
 }
 THUMB = {
@@ -163,8 +164,9 @@ DAYS = [
    dict(t="point", label="Then", title="Pick the lowest one", body="Not all ten. Just the one that needs the most attention. That’s where your reset starts."),
    dict(t="cta", img="planner", title="The Life-Reset Planner", line="31 fillable pages, from life audit to low-energy plan.", price="$5"),
   ],
-  ig="Before you write a single resolution, do a life audit.\n\nRate ten areas of your life from 1 to 10. Not to judge yourself, just to see where you’re actually starting. Then pick the lowest one. That’s where your reset begins.\n\nThe Life-Reset Planner has the full audit, plus a brain dump, daily, weekly and monthly resets, a money reset and a plan for low-energy days. $5, link in bio.\n\nP.S. Ready for more than an audit? Code FRESHSTART takes 20% off The 30-Day Personal Reset Challenge through January 7.",
+  ig="Before you write a single resolution, do a life audit.\n\nRate ten areas of your life from 1 to 10. Not to judge yourself, just to see where you’re actually starting. Then pick the lowest one. That’s where your reset begins.\n\nThe Life-Reset Planner has the full audit, plus a brain dump, daily, weekly and monthly resets, a money reset and a plan for low-energy days. $5, link in bio.\n\nP.S. Ready for more than an audit? Code FRESHSTART takes 20% off The 30-Day Personal Reset Challenge through January 7. And Living Life on Your Terms, my new 118-page guide for everyday life with an invisible illness or disability, is 20% off right now too.",
   fb="Before you write a single resolution, do a life audit: rate ten areas of your life from 1 to 10, then pick the lowest one. That’s where your reset begins.\n\nThe Life-Reset Planner has the full audit and 31 fillable pages to go with it. $5:",
+  fb_ps="Also on sale: Living Life on Your Terms, a 118-page guide for everyday life with an invisible illness or disability, is 20% off right now: https://herehold.gumroad.com/l/LivingLifeOnYourTerms",
   tt="Do this before you make any resolutions. Rate each area 1–10.",
   tags=["#newyearreset","#lifeaudit","#digitalplanner","#2027goals","#selfimprovement"]),
 
@@ -214,8 +216,9 @@ DAYS = [
    dict(t="point", label="Remember", title="This isn’t a competition", body="You don’t have to complete every exercise perfectly. The point is to notice your patterns and practice something different."),
    dict(t="cta", img="survival", title="The full reset is in the guide", line="The Overthinking Survival Guide", price="$7"),
   ],
-  ig="A 7-day overthinking reset for the first week of January.\n\nDay 1, notice your triggers. Day 2, separate facts from assumptions. Day 3, take back your energy. Day 4, make one decision. Day 5, give your thoughts somewhere to go. Day 6, practice being present. Day 7, reflect.\n\nIt isn’t a competition. Save this and start on the 1st. The full reset, with space to write, is in The Overthinking Survival Guide. Link in bio.\n\nP.S. Code FRESHSTART takes 20% off The 30-Day Personal Reset Challenge through January 7.",
+  ig="A 7-day overthinking reset for the first week of January.\n\nDay 1, notice your triggers. Day 2, separate facts from assumptions. Day 3, take back your energy. Day 4, make one decision. Day 5, give your thoughts somewhere to go. Day 6, practice being present. Day 7, reflect.\n\nIt isn’t a competition. Save this and start on the 1st. The full reset, with space to write, is in The Overthinking Survival Guide. Link in bio.\n\nP.S. Code FRESHSTART takes 20% off The 30-Day Personal Reset Challenge through January 7. And Living Life on Your Terms, my new 118-page guide for everyday life with an invisible illness or disability, is 20% off right now too.",
   fb="A 7-day overthinking reset for the first week of January: notice, separate facts from assumptions, take back your energy, make one decision, give your thoughts somewhere to go, be present, reflect.\n\nSave it and start on the 1st. The full reset is in The Overthinking Survival Guide:",
+  fb_ps="Also on sale: Living Life on Your Terms, a 118-page guide for everyday life with an invisible illness or disability, is 20% off right now: https://herehold.gumroad.com/l/LivingLifeOnYourTerms",
   tt="Your 7-day overthinking reset for January. Save it.",
   tags=["#overthinking","#newyearreset","#7daychallenge","#mentalhealthtips","#calm"]),
 ]
