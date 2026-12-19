@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&family=Caveat:wght@600&family=DM+Mono&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:600px;height:600px;overflow:hidden;background:#EFE6DC}
+.bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 10%,#FBF7F1 0%,#F2EAE0 55%,#E9DED2 100%)}
+.flor{position:absolute;width:240px;opacity:.55}
+.flor.tl{left:-10px;top:-8px}
+.flor.br{right:-14px;bottom:-12px;transform:rotate(180deg)}
+.frame{position:absolute;inset:16px;border:1.5px solid rgba(160,106,114,.28);border-radius:22px}
+.page{position:absolute;width:340px;height:440px;background:linear-gradient(180deg,#FBF7F1,#F5EEE5);border-radius:6px;box-shadow:0 18px 40px rgba(90,70,70,.22),0 2px 6px rgba(90,70,70,.12);overflow:hidden}
+.back{left:236px;top:90px;transform:rotate(4deg);padding:40px 22px 0 120px}
+.front{left:84px;top:52px;transform:rotate(-2.5deg);padding:22px 26px}
+.inner{position:absolute;inset:10px;border:1px solid rgba(95,116,104,.25);border-radius:4px;pointer-events:none}
+.pflor{position:absolute;width:120px;opacity:.5}
+.pflor.tl{left:-6px;top:-6px}.pflor.br{right:-8px;bottom:-8px;transform:rotate(180deg)}
+.top{display:flex;justify-content:space-between;align-items:center;font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#8b817a;text-transform:uppercase}
+.mini{text-transform:none;letter-spacing:0;display:flex;align-items:center;gap:6px;font:600 15px 'Fraunces',serif;color:#A06A72}.mini i{font-style:normal;color:#5F7468}
+.mini img{width:18px}
+.kick{margin-top:34px;font:9px 'DM Mono',monospace;letter-spacing:.14em;color:#8b817a}
+h1{font:400 52px/0.98 'Anton',Impact,sans-serif;color:#A06A72;text-transform:uppercase;margin-top:8px;letter-spacing:.005em}
+h1 span{color:#5F7468}
+.sub{font:700 14px/1.3 'DM Sans',sans-serif;color:#3A3532;margin-top:12px}
+.desc{font:400 10.5px/1.5 'DM Sans',sans-serif;color:#5A524D;margin-top:8px;max-width:270px}
+.chips{display:flex;gap:6px;margin-top:12px}
+.chips b{font:700 8.5px 'DM Sans',sans-serif;padding:4px 9px;border-radius:99px;background:rgba(95,116,104,.14);color:#5F7468}
+.chips b:first-child{background:#5F7468;color:#fff}
+.foot{position:absolute;left:26px;right:26px;bottom:24px;display:flex;align-items:center;gap:10px;font:600 14px 'Caveat',cursive;color:#7E4F57}
+.foot .bar{flex:1;height:5px;border-radius:9px;background:rgba(95,116,104,.18);overflow:hidden}.foot .bar i{display:block;width:38%;height:100%;background:#5F7468}
+.back h2{font:400 26px/1 'Anton',sans-serif;color:#A06A72;text-transform:uppercase}
+.back p{font:400 10px/1.5 'DM Sans',sans-serif;color:#5A524D;margin-top:6px}
+.row{display:flex;gap:9px;align-items:flex-start;margin-top:13px;font:10px/1.4 'DM Sans',sans-serif;color:#3A3532}
+.row s{flex:none;width:12px;height:12px;border:1.6px solid #5F7468;border-radius:3px;margin-top:1px;text-decoration:none}
+.row span{flex:1;border-bottom:1px solid rgba(95,116,104,.3);padding-bottom:6px}
+.pill{position:absolute;left:30px;bottom:34px;background:#5F7468;color:#fff;font:700 15px 'DM Sans',sans-serif;letter-spacing:.06em;padding:10px 20px;border-radius:99px;box-shadow:0 6px 14px rgba(60,70,60,.25)}
+.word{position:absolute;right:34px;bottom:34px;font:600 30px 'Fraunces',serif;color:#A06A72;letter-spacing:-.01em}.word i{font-style:normal;color:#5F7468}
+.spark{position:absolute;color:#A06A72;font-size:14px}
+
+.cov{text-align:center;padding:30px 28px}
+.ck{font:9px 'DM Mono',monospace;letter-spacing:.16em;color:#8b817a;text-transform:uppercase;margin-top:12px}
+.cov h1{font-size:44px;line-height:.98;margin-top:10px}
+.cs{font:700 12.5px 'DM Sans',sans-serif;color:#5F7468;margin-top:9px}
+.arch{display:block;width:150px;margin:14px auto 0}
+.cd{font:400 9.5px/1.5 'DM Sans',sans-serif;color:#5A524D;margin:10px auto 0;max-width:250px}
+.cw{font:600 19px 'Fraunces',serif;color:#A06A72;margin-top:10px}.cw i{font-style:normal;color:#5F7468}
+.ct{font:600 14px 'Caveat',cursive;color:#7E4F57;margin-top:2px}
+.tag{display:inline-block;font:700 8px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#5F7468;color:#fff;padding:3px 8px;border-radius:99px}
+.back h2{margin-top:8px;font-size:24px}
+.hk{display:flex;gap:8px;margin-top:11px;padding:7px 8px;border:1px solid rgba(95,116,104,.28);border-radius:7px;background:rgba(255,255,255,.5)}
+.hk b{flex:none;width:16px;height:16px;border-radius:50%;background:#A06A72;color:#fff;font:700 9px/16px 'DM Sans',sans-serif;text-align:center}
+.hk div{flex:1}.hk strong{display:block;font:700 9.5px 'DM Sans',sans-serif;color:#3A3532}
+.hk span{display:block;height:4px;border-radius:3px;background:rgba(95,116,104,.18);margin-top:5px}.hk span+span{width:70%}
+.back::before{content:"";position:absolute;left:100px;top:40px;bottom:40px;width:1.5px;background:#5F7468;opacity:.5}
+</style></head><body>
+<div class="bg"></div>
+<img class="flor tl" src="../assets/floral.webp" alt="">
+<img class="flor br" src="../assets/floral.webp" alt="">
+<div class="frame"></div>
+
+<div class="page back"><div class="inner"></div>
+<span class="tag">Hack Library</span>
+<h2>The Everyday Hacks</h2>
+<div class="hk"><b>1</b><div><strong>Velcro instead of buttons</strong><span></span><span></span></div></div>
+<div class="hk"><b>2</b><div><strong>Electric toothbrush</strong><span></span><span></span></div></div>
+<div class="hk"><b>3</b><div><strong>Magnetic phone stand</strong><span></span><span></span></div></div>
+<div class="hk"><b>4</b><div><strong>Automatic soap dispenser</strong><span></span><span></span></div></div>
+<div class="hk"><b>5</b><div><strong>Nonslip drawer liners</strong><span></span><span></span></div></div>
+<div class="hk"><b>6</b><div><strong>Hands-free lighting</strong><span></span><span></span></div></div>
+<img class="pflor br" src="../assets/floral.webp" alt="">
+</div>
+
+<div class="page front cov"><div class="inner"></div>
+<img class="pflor tl" src="../assets/floral.webp" alt="">
+<p class="ck">A Herehold guide · Fillable PDF</p>
+<h1>Living life<br>on your terms</h1>
+<p class="cs">The Invisible Illness &amp; Disability Survival Guide</p>
+<svg class="arch" viewBox="0 0 160 150" aria-hidden="true">
+ <path d="M28 148 V70 a52 52 0 0 1 104 0 V148" fill="#F7F1E9" stroke="#5F7468" stroke-width="1.6"/>
+ <path d="M20 148 H140" stroke="#5F7468" stroke-width="1.4"/>
+ <path d="M64 40 C70 46 72 52 70 60 M70 60 C66 54 58 52 52 54 M70 60 C76 55 84 55 90 58" stroke="#5F7468" stroke-width="1.3" fill="none"/>
+ <ellipse cx="57" cy="52" rx="5" ry="3" fill="#5F7468" transform="rotate(-20 57 52)"/>
+ <ellipse cx="86" cy="55" rx="5" ry="3" fill="#5F7468" transform="rotate(20 86 55)"/>
+ <g transform="translate(78 36)" fill="#A06A72"><ellipse cx="0" cy="-5" rx="3.2" ry="5"/><ellipse cx="0" cy="-5" rx="3.2" ry="5" transform="rotate(72)"/><ellipse cx="0" cy="-5" rx="3.2" ry="5" transform="rotate(144)"/><ellipse cx="0" cy="-5" rx="3.2" ry="5" transform="rotate(216)"/><ellipse cx="0" cy="-5" rx="3.2" ry="5" transform="rotate(288)"/><circle r="2" fill="#BE9F75"/></g>
+ <path d="M58 112 H92 M62 112 V140 M88 112 V140 M58 112 l-2 -4 H94 l-2 4" stroke="#3A3532" stroke-width="1.6" fill="none"/>
+ <rect x="104" y="122" width="12" height="18" rx="1.5" fill="#A06A72"/><path d="M110 122 c-4 -8 -2 -14 0 -18 c2 4 4 10 0 18" fill="#5F7468"/>
+ <path d="M24 92 l3 -3 l3 3 l-3 3z M136 84 l3 -3 l3 3 l-3 3z" fill="#BE9F75"/>
+</svg>
+<p class="cd">Practical tools, everyday adaptations, and honest encouragement for building a life that works with your body, not against it.</p>
+<p class="cw">here<i>hold</i></p>
+<p class="ct">I’m here. I’m holding steady.</p>
+<img class="pflor br" src="../assets/floral.webp" alt="">
+</div>
+<span class="spark" style="left:420px;top:66px">✦</span>
+<span class="spark" style="left:66px;top:300px">✦</span>
+
+<div class="pill">FILLABLE PDF</div>
+<div class="word">here<i>hold</i></div>
+</body></html>

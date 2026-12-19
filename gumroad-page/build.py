@@ -6,6 +6,7 @@ here = pathlib.Path(__file__).parent; repo = here.parent
 sys.path.insert(0, str(here))
 from pages import PAGES, URLS
 imgs = {'logo': here/'assets/logo.webp', 'floral': here/'assets/floral.webp'}
+imgs['living'] = repo/'images/gumroad/herehold-living-life-on-your-terms-thumbnail-600.webp'; imgs['coffee'] = here/'assets/products/coffee-sq.webp'
 for k in ['survival_0', 'survival_5', 'survival_17', 'reset5_0', 'reset5_1']:
     imgs[k] = repo/f'images/pages/{k}.webp'
 for k, slug in {'bundle': 'ultimate-emotional-organization-bundle', 'overthinking': 'overthinking-survival-guide',
@@ -57,7 +58,8 @@ for k, v in PAGES.items():
 # ---- One landing page per product, built from the guide sections on herehold.com/guides.html ----
 PRODUCT_SLUGS = {'overthinking': 'overthinking', 'life-reset': 'life-reset', 'boundaries': 'boundaries',
                  'self-worth': 'self-worth', '30-day': '30-day', 'still-with-me': 'still-with-me',
-                 'free-reset': 'free-reset', 'bundle': 'bundle'}
+                 'free-reset': 'free-reset', 'bundle': 'bundle',
+                 'living': 'living-on-your-terms', 'coffee': 'coffee'}
 IN_BUNDLE = ['overthinking', 'life-reset', 'boundaries', 'self-worth', '30-day']
 LP_CSS = """
 .lp .head{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;max-width:860px}
@@ -71,6 +73,7 @@ LP_CSS = """
 .g-pages.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:460px;justify-self:center}
 .g-pages img{width:100%;border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
 .g-pages img:nth-child(2){transform:translateY(-18px)}
+.g-grid>.cover{border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.2)}
 .bundle-cta>img{border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.2)}
 .jump{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .jchip{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;line-height:1.3}
@@ -83,7 +86,7 @@ secs = dict(re.findall(r'<section class="band[^"]*guide" id="([^"]+)"[^>]*>(.*?)
 chips = dict(re.findall(r'<a class="jchip" href="#([^"]+)">(.*?)</a>', gsrc, re.S))
 bundle_sec = re.search(r'<section class="band alt sheen" id="bundle"[^>]*>(.*?)</section>', gsrc, re.S).group(1)
 def inline_imgs(s):
-    return re.sub(r'src="(images/[^"]+\.webp)"', lambda m: 'src="data:image/webp;base64,' +
+    return re.sub(r'src="((?:images|gumroad-page/assets)/[^"]+\.webp)"', lambda m: 'src="data:image/webp;base64,' +
                   base64.b64encode((repo/m.group(1)).read_bytes()).decode() + '"', s)
 def lp_url(k): return URLS['home'] + '/' + PRODUCT_SLUGS[k]
 GOOD = ('<section class="band alt"><div class="wrap prose">\n<h2>Good to know</h2>\n<ul class="ticks">'
@@ -92,7 +95,44 @@ GOOD = ('<section class="band alt"><div class="wrap prose">\n<h2>Good to know</h
         '<li><span><b>For you to keep.</b> Personal use, as many times as you like. <a href="{{url_license}}">Read the license</a>.</span></li>'
         '<li><span><b>Questions?</b> <a href="{{url_faq}}">See the answers</a> or email <a href="mailto:herehold@herehold.com">herehold@herehold.com</a>.</span></li>'
         '</ul>\n{extra}</div></section>\n')
+
+def _hero(id_, h1, sub, chips, lead, ticks, buy, img, alt):
+    c = ''.join(f'<span class="chip">{x}</span>' for x in chips)
+    t = ''.join(f'<li><span>{x}</span></li>' for x in ticks)
+    return (f'<section class="band sheen lp">\n<img class="flor tl" src="{{{{floral}}}}" alt="" aria-hidden="true">'
+            f'<div class="wrap g-grid">\n<div class="g-copy">\n<div class="head" style="margin-bottom:0"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg>'
+            f'<div><h1 id="{id_}-h">{h1}</h1><p>{sub}</p></div></div>\n<div class="facts">{c}</div>\n<p class="g-lead">{lead}</p>\n'
+            f'<ul class="ticks">{t}</ul>\n<div class="btns">{buy}<a class="btn ghost" href="{{{{url_home}}}}#shop">See all guides</a></div>\n</div>\n'
+            f'<img class="cover" src="{img}" alt="{alt}" width="600" height="600" loading="lazy">\n</div></section>\n')
+# Wording below is taken from each product's own Gumroad listing (Dec 19).
+EXTRA = {
+ 'living': _hero('living', 'Living Life on Your Terms', 'The Invisible Illness &amp; Disability Survival Guide',
+   ['118 pages', 'Illustrated', 'Fillable PDF'],
+   'A practical, compassionate guide for navigating everyday life with an invisible illness, neurological condition, disability or acquired brain injury: affordable accessibility hacks, energy-saving strategies, cognitive tools, home adaptations, emotional support and worksheets to help you build a life that works with your body, not against it.',
+   ['<b>The main guide:</b> ten parts, from understanding your new normal to building a life that works for you',
+    '<b>The Everyday Hack Library:</b> 20 simple, low-cost adaptations, plus illustrated hacks for grips, door handles, cupboards, jars and shower chairs',
+    '<b>Home and safety:</b> a home accessibility audit, bathroom checklist, fall prevention, emergency contact plan and medical information card',
+    '<b>Brain and energy tools:</b> the Everything Note, energy budget, spoon theory, a symptom and energy tracker, and a cognitive toolkit',
+    '<b>Appointment preparation worksheets</b> and scripts for when your symptoms are dismissed',
+    '<b>A 30-Day Accessibility Reset</b> with a checkbox for every day',
+    '<b>Seven bonus worksheets,</b> a personal resource directory and a list of trusted organizations'],
+   '<a class="btn" href="https://herehold.gumroad.com/l/LivingLifeOnYourTerms">Buy on Gumroad · $19</a>',
+   'images/gumroad/herehold-living-life-on-your-terms-thumbnail-600.webp', 'Cover of Living Life on Your Terms')
+  + GOOD.replace('{extra}', '<p class="note">For anyone living with MS, cerebral palsy, Moyamoya, a stroke or brain injury, chronic fatigue or pain, neuropathy, an autoimmune illness, mobility limits or any invisible illness that affects daily life, and for the caregivers, family and partners who want to understand. An educational and personal-support resource, not medical advice or a substitute for care from qualified healthcare professionals. Seek emergency care for sudden neurological symptoms.</p>\n'),
+ 'coffee': _hero('coffee', 'Coffee for a Boss', 'Buy the one-person team behind Herehold a coffee.',
+   ['Pay what you want', 'From $3', 'Printable thank-you'],
+   'Herehold is one person building calm, fillable guides for people rebuilding their emotional life on their own terms. If a guide helped you, or you just believe in what we’re making, you can buy the boss a coffee.',
+   ['<b>Time to make the next guide:</b> every cup buys a little more time to write, design and test new Herehold workbooks.',
+    '<b>Pay what feels right:</b> start at $3, or choose any amount you like. Every amount is appreciated.',
+    '<b>A thank-you in your inbox:</b> a one-page printable note arrives the moment you check out.'],
+   '<a class="btn" href="https://herehold.gumroad.com/l/CoffeeForABoss">Buy the boss a coffee · from $3</a>',
+   'gumroad-page/assets/products/coffee.webp', 'Coffee for a Boss')
+  + '<section class="band alt"><div class="wrap prose">\n<h2>Looking for a guide instead?</h2>\n<p>This isn’t a guide or a workbook. It’s a thank-you that keeps a small brand going. For a guide, start with the <a href="{{url_home}}/free-reset">free 5-Minute Reset</a>, or get every core guide in <a href="{{url_home}}/bundle">the Ultimate Emotional Organization Bundle</a> for $27.</p>\n<p class="note">Questions? <a href="{{url_faq}}">See the answers</a> or email <a href="mailto:herehold@herehold.com">herehold@herehold.com</a>.</p>\n</div></section>\n',
+}
+
 def lp_body(k):
+    if k in EXTRA:
+        return EXTRA[k]
     if k == 'bundle':
         inner = bundle_sec.replace('<h2 id="bundle-h">Want them all?</h2>', '<h1 id="bundle-h">The Ultimate Emotional Organization Bundle</h1>')
         inner = inner.replace('href="/#shop">Back to the shop', 'href="{{url_home}}#shop">See all guides')
