@@ -21,6 +21,7 @@ THUMB = {
     "boundary": "boundary-text-message-pack", "still": "still-with-me",
     "selfworth": "self-worth-journal", "planner": "life-reset-planner",
     "reset30": "30-day-personal-reset-challenge", "bundle": "ultimate-emotional-organization-bundle",
+    "living": "living-life-on-your-terms",
 }
 
 DAYS = [
@@ -196,17 +197,18 @@ DAYS = [
   tt="Resolutions vs resets. Which one actually lasts? Code FRESHSTART = 20% off the 30-Day Reset.",
   tags=["#newyearsresolution","#newyearreset","#2027","#smallsteps","#selfcare"]),
 
- dict(date="2026-12-29", kind="Offer", product="bundle",
-  title="Everything for a gentler 2027",
+ dict(date="2026-12-29", kind="Offer", product="living",
+  title="Build a life that works with your body",
   slides=[
-   dict(t="hook", hand="For a gentler 2027.", title="Five guides. One bundle.", sub="$27 instead of $50."),
-   dict(t="list", title="What’s in the bundle", items=["The Overthinking Survival Guide","The Life-Reset Planner","The Boundary-Setting Text Message Pack","The Self-Worth Journal","The 30-Day Personal Reset Challenge"]),
-   dict(t="cta", img="bundle", title="The Ultimate Emotional Organization Bundle", line="All five guides. Save $23.", price="$27"),
+   dict(t="hook", hand="For life with an invisible illness.", title="A life that works with your body, not against it.", sub="Practical tools, everyday adaptations and honest encouragement."),
+   dict(t="list", title="What’s inside", items=["The Everyday Hack Library: 20 low-cost adaptations","Energy budget, spoon theory and a symptom tracker","A home accessibility audit and fall prevention","Appointment prep, and scripts for when you’re dismissed","A 30-Day Accessibility Reset","Seven bonus worksheets"]),
+   dict(t="point", label="It’s for you if you live with", title="An invisible illness", body="MS, cerebral palsy, Moyamoya, a stroke or brain injury, chronic fatigue or pain, neuropathy, an autoimmune illness or mobility limits. And for the people who love you and want to understand."),
+   dict(t="cta", img="living", title="Living Life on Your Terms", line="118 fillable pages. 20% off right now, was $19.", price="$15.20"),
   ],
-  ig="If you’re planning a gentler 2027, here’s everything in one place.\n\nThe Ultimate Emotional Organization Bundle has all five Herehold guides: overthinking, life reset, boundaries, self-worth and the 30-day reset challenge. $27 instead of $50 separately.\n\nLink in bio.",
-  fb="Planning a gentler 2027? The Ultimate Emotional Organization Bundle has all five Herehold guides, from overthinking to boundaries to the 30-day reset challenge. $27 instead of $50 separately:",
-  tt="All five guides for a gentler 2027. $27.",
-  tags=["#newyear","#selfcarebundle","#digitalplanner","#overthinker","#2027goals"]),
+  ig="If you live with an invisible illness, a lot of everyday advice wasn’t written for you.\n\nLiving Life on Your Terms is a 118-page fillable guide for everyday life with an invisible illness, neurological condition, disability or brain injury. Inside: the Everyday Hack Library with 20 low-cost adaptations, energy and symptom trackers, spoon theory, a home accessibility audit, appointment prep and scripts for when your symptoms are dismissed, and a 30-Day Accessibility Reset.\n\nIt’s 20% off right now: $15.20 instead of $19. Link in bio.\n\nAn educational and personal-support resource, not medical advice.",
+  fb="If you live with an invisible illness, a lot of everyday advice wasn’t written for you.\n\nLiving Life on Your Terms is a 118-page fillable guide with accessibility hacks, energy tools, home adaptations and worksheets for building a life that works with your body, not against it. For you, and for the caregivers, family and partners who want to understand.\n\n20% off right now, $15.20 instead of $19. An educational and personal-support resource, not medical advice:",
+  tt="For anyone building a life that works with their body. 20% off right now. herehold.gumroad.com",
+  tags=["#invisibleillness","#chronicillness","#spoonie","#disability","#accessibility"]),
 
  dict(date="2026-12-30", kind="Useful", product="survival",
   title="A 7-day overthinking reset for January",
@@ -216,9 +218,8 @@ DAYS = [
    dict(t="point", label="Remember", title="This isn’t a competition", body="You don’t have to complete every exercise perfectly. The point is to notice your patterns and practice something different."),
    dict(t="cta", img="survival", title="The full reset is in the guide", line="The Overthinking Survival Guide", price="$7"),
   ],
-  ig="A 7-day overthinking reset for the first week of January.\n\nDay 1, notice your triggers. Day 2, separate facts from assumptions. Day 3, take back your energy. Day 4, make one decision. Day 5, give your thoughts somewhere to go. Day 6, practice being present. Day 7, reflect.\n\nIt isn’t a competition. Save this and start on the 1st. The full reset, with space to write, is in The Overthinking Survival Guide. Link in bio.\n\nP.S. Code FRESHSTART takes 20% off The 30-Day Personal Reset Challenge through January 7. And Living Life on Your Terms, my new 118-page guide for everyday life with an invisible illness or disability, is 20% off right now too.",
+  ig="A 7-day overthinking reset for the first week of January.\n\nDay 1, notice your triggers. Day 2, separate facts from assumptions. Day 3, take back your energy. Day 4, make one decision. Day 5, give your thoughts somewhere to go. Day 6, practice being present. Day 7, reflect.\n\nIt isn’t a competition. Save this and start on the 1st. The full reset, with space to write, is in The Overthinking Survival Guide. Link in bio.\n\nP.S. Code FRESHSTART takes 20% off The 30-Day Personal Reset Challenge through January 7.",
   fb="A 7-day overthinking reset for the first week of January: notice, separate facts from assumptions, take back your energy, make one decision, give your thoughts somewhere to go, be present, reflect.\n\nSave it and start on the 1st. The full reset is in The Overthinking Survival Guide:",
-  fb_ps="Also on sale: Living Life on Your Terms, a 118-page guide for everyday life with an invisible illness or disability, is 20% off right now: https://herehold.gumroad.com/l/LivingLifeOnYourTerms",
   tt="Your 7-day overthinking reset for January. Save it.",
   tags=["#overthinking","#newyearreset","#7daychallenge","#mentalhealthtips","#calm"]),
 ]
