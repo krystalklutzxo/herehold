@@ -308,7 +308,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 
 <section class="band" id="shop">
 <div class="wrap">
-<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>The Herehold shop</h2><p>Seven guides, each one made for a single everyday struggle. New here? Start with the free 5-Minute Reset. Want more than one? The bundle gathers five favorites for $27.</p></div></div>
+<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>The Herehold shop</h2><p>All of our guides are made for a single everyday struggle. New here? Start with the free 5-Minute Reset. Want more than one? The bundle brings our core guides together for $27.</p></div></div>
 <form class="promo-code" id="promo-code" novalidate>
 <label for="dc-input">Have a discount code?</label>
 <div class="pc-row"><input id="dc-input" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code" maxlength="40" aria-describedby="dc-msg"><button type="submit" class="btn">Apply</button><button type="button" class="btn ghost" id="dc-clear" hidden>Remove</button></div>
@@ -343,7 +343,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <p>I’m a disabled woman, and I’ve lived through more hard and traumatic things than I could ever list here. Everything inside Herehold, I learned first-hand.</p>
 <p>I’m resilient, and the tools in these guides are why. They’re the ones that got me through: quieting a racing mind, separating facts from fear, setting boundaries and finding my way back to myself on the hardest days.</p>
 <p>I built Herehold so you don’t have to figure it all out alone. Every guide is made to be easy to read, gentle to use and honest about what it is, with no subscription, no waiting list and no label.</p>
-<p>Right now Herehold is one person, seven guides and a lot of heart. Every purchase, share and kind word helps it reach someone who needs it. Thank you for being here.</p>
+<p>Right now Herehold is one person, a growing shelf of guides and a lot of heart. Every purchase, share and kind word helps it reach someone who needs it. Thank you for being here.</p>
 <p class="sig">With care, the Herehold founder</p>
 </div>
 </section>
@@ -574,7 +574,7 @@ const products=[
  {i:'30-day-personal-reset-challenge',n:'The 30-Day Personal Reset Challenge',p:'$17',s:'On sale',d:'An 85-page fillable workbook: one small step and one honest check-in a day for 30 days, with a daily tracker and your own reset plan.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/30DayPersonalResetChallenge'},
  {i:'still-with-me',n:'Still With Me',p:'$12',s:'On sale',d:'A 33-page fillable grief workbook for every kind of loss: a death, a breakup, a career, a home, a dream, or who you used to be.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/StillWithMe'},
  {i:'living-life-on-your-terms',n:'Living Life on Your Terms',p:'$19',s:'New',d:'A 118-page fillable guide for life with an invisible illness or disability: accessibility hacks, energy and brain tools, home adaptations and worksheets.',f:'Instant download on Gumroad',u:'https://herehold.gumroad.com/l/LivingLifeOnYourTerms'},
- {i:'ultimate-emotional-organization-bundle',n:'The Ultimate Emotional Organization Bundle',p:'$27',s:'Best value',d:'The full Herehold collection in one place, for the best value: all five guides, $50 separately.',f:'Save $23 · instant download',u:'https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle'},
+ {i:'ultimate-emotional-organization-bundle',n:'The Ultimate Emotional Organization Bundle',p:'$27',s:'Best value',d:'Our core guides together in one place for the best value: $50 separately.',f:'Save $23 · instant download',u:'https://herehold.gumroad.com/l/UltimateEmotionalOrganizationBundle'},
  {i:'5-minute-reset-free',n:'The 5-Minute Reset',p:'Free',s:'Free',d:'Two calm, fillable pages from The Overthinking Survival Guide for the moment your thoughts start spiraling.',f:'Free download on Gumroad',u:'https://herehold.gumroad.com/l/5MinuteReset'}
 ];
 document.getElementById('products').innerHTML=products.map((x,i)=>`<article class="card prod${i?'':' feature'}">${x.i?`<a class="pimg" href="${x.u}" tabindex="-1" aria-hidden="true"><img src="images/gumroad/herehold-${x.i}-thumbnail-600.webp" alt="" width="600" height="600" loading="lazy"></a>`:''}<div class="top"><span class="price">${x.p}</span><span class="status${x.u?' ready':''}">${x.s}</span></div><h3>${x.n}</h3><p>${x.d}</p><p class="foot">${x.f}</p>${x.u?`<a class="btn" href="${x.u}">${x.p==='Free'?'Get it free':'Buy on Gumroad · '+x.p}</a>`:''}</article>`).join('');
@@ -585,7 +585,7 @@ document.getElementById('products').innerHTML=products.map((x,i)=>`<article clas
 (function(){
  {const st=document.getElementById('story'), sh=document.getElementById('shop'); if(st&&sh) sh.before(st);}
  const ACC={
-  shop:['The Herehold shop','Seven guides, a bundle and a free reset'],
+  shop:['The Herehold shop','All of our guides, the bundle and a free reset'],
   why:['Designed to keep your mind on the page','Why the guides look and feel the way they do']};
  const ALIAS={};
  function setOpen(sec,open){sec.classList.toggle('open',open);const b=sec.querySelector('.acc-bar');b.setAttribute('aria-expanded',open);b.querySelector('.acc-ic').textContent=open?'\u2212':'+';}
