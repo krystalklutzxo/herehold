@@ -238,6 +238,21 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 .tip-tag{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(95,116,104,.12);color:var(--sage)}
 .tip-more{margin-top:auto;font-size:14px!important}
 .tip-more a{font-weight:700}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ask .ticks{margin-bottom:26px}
+.ask-h{color:var(--sage);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.ask-empty{color:var(--soft);font-style:italic}
+.ask-item{border-bottom:1px solid var(--line)}
+.ask-item summary{cursor:pointer;list-style:none;display:grid;gap:6px;padding:14px 4px;font-weight:700}
+.ask-item summary::-webkit-details-marker{display:none}
+.ask-a{padding:0 4px 16px;color:var(--soft);display:grid;gap:8px}
+.ask-by{font-size:14px;color:var(--sage);font-weight:700}
+.ask-form{margin-top:0;background:rgba(255,255,255,.55);border:2px solid var(--line);border-radius:20px;padding:24px}
+.ask-form .opt{font-weight:500;color:var(--soft);font-size:14px}
+.ask-share{border:0;padding:0;margin:0;display:grid;gap:8px}
+.ask-share legend{font-weight:700;font-size:15px;margin-bottom:6px;padding:0}
+.ask-form input[type=radio]{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--sage)}
+@media (max-width:720px){.ask{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -253,7 +268,7 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 
 <nav class="nav" aria-label="Main"><div class="wrap">
 <a class="brand" href="#top" aria-label="Herehold home"><img src="data:image/webp;base64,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" alt=""><span class="word"><span class="h">here</span><span class="o">hold</span></span></a>
-<div class="links"><a href="#free-reset">Free reset</a><a href="#shop" class="keep">Shop</a><a href="guides.html">Inside the guides</a><a href="#story">Our story</a><a href="#tips">Quick tips</a><a href="support.html">Coffee ☕</a><a href="#faq" class="keep">FAQ</a><a href="#contact" class="keep">Contact</a></div>
+<div class="links"><a href="#free-reset">Free reset</a><a href="#shop" class="keep">Shop</a><a href="guides.html">Inside the guides</a><a href="#story">Our story</a><a href="#tips">Quick tips</a><a href="#ask">Ask Herehold</a><a href="support.html">Coffee ☕</a><a href="#faq" class="keep">FAQ</a><a href="#contact" class="keep">Contact</a></div>
 </div></nav>
 
 <header class="band sheen" id="top">
@@ -358,6 +373,42 @@ footer .wrap{display:grid;gap:14px;font-size:14px;color:var(--soft)}
 <article class="card tip"><span class="tip-tag">Energy</span><h3>Plan around your energy, not the clock</h3><p>Put the hardest task in the hours you usually feel best, and leave the rest of the day lighter.</p><p class="tip-more">More in <a href="https://herehold.gumroad.com/l/LivingLifeOnYourTerms">Living Life on Your Terms</a></p></article>
 </div>
 <p class="note" style="margin-top:22px">These are everyday self-help ideas, not medical advice. If you&rsquo;re in crisis in the U.S., call or text 988.</p>
+</div>
+</section>
+
+<section class="band alt sheen" id="ask">
+<div class="wrap ask">
+<div>
+<div class="head"><svg class="bloom" viewBox="0 0 36 36" aria-hidden="true"><use href="#bl"/></svg><div><h2>Ask Herehold</h2><p>Stuck on something specific? Ask anonymously. You choose a nickname, and your email stays private. We'll reply by email, and with your OK, we may share your question and the answer here so it helps someone else too.</p></div></div>
+<ul class="ticks">
+<li><span><b>Your email is never shown.</b> Only the nickname you pick, if your question is shared.</span></li>
+<li><span><b>Nothing goes on the site without your OK,</b> and anything that could identify you is removed first.</span></li>
+<li><span><b>A real person reads every question.</b> Replies can take a few days.</span></li>
+</ul>
+<h3 class="ask-h">Answered questions</h3>
+<div data-answers></div>
+</div>
+<div>
+<p class="thanks" id="ask-thanks" role="status" hidden>Thank you. Your question arrived safely, and we'll reply by email. Be gentle with yourself while you wait.</p>
+<form class="cform ask-form" action="https://formsubmit.co/herehold@herehold.com" method="POST">
+<input type="hidden" name="_subject" value="New Ask Herehold question">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://herehold.com/?asked=1#ask">
+<input type="hidden" name="_autoresponse" value="Thank you for asking Herehold. Your question arrived safely, and a real person will reply by email, usually within a few days. If you're in crisis in the U.S., please call or text 988 now. I'm here. I'm holding steady.">
+<div class="hp" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+<label>Nickname <span class="opt">(optional, shown if shared)</span><input type="text" name="nickname" maxlength="40" placeholder="e.g. Tired Tuesday" autocomplete="off"></label>
+<label>Your email <span class="opt">(private, for your reply)</span><input type="email" name="email" autocomplete="email" required></label>
+<label>What's it about?<select name="topic"><option>Overthinking</option><option>Anxiety and worry</option><option>Low mood</option><option>Fatigue and low energy</option><option>Self-esteem</option><option>Boundaries</option><option>Grief and loss</option><option>Living with illness or disability</option><option>Something else</option></select></label>
+<label>Your question<textarea name="question" required maxlength="2000" placeholder="Share as much or as little as you like. Please leave out full names and other identifying details."></textarea></label>
+<fieldset class="ask-share"><legend>Can we share it?</legend>
+<label class="chk"><input type="radio" name="sharing" value="OK to share anonymously on herehold.com" required>Yes, share my question and the answer anonymously on the site</label>
+<label class="chk"><input type="radio" name="sharing" value="Private: reply by email only">No, just reply to me privately</label>
+</fieldset>
+<label class="chk"><input type="checkbox" name="monthly_checkin" value="Yes, send me the Monthly Check-In sign-up link">Send me the link to join the Monthly Check-In (optional)</label>
+<div class="btns"><button type="submit" class="btn">Send my question</button></div>
+<p class="note">Herehold isn't a crisis or medical service. If you're in danger or thinking about harming yourself, call your local emergency number. In the U.S., call or text 988 any time.</p>
+</form>
+</div>
 </div>
 </section>
 
@@ -557,6 +608,7 @@ document.getElementById('products').innerHTML=products.map((x,i)=>`<article clas
  window.addEventListener('hashchange',route); route();
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a) return; const t=a.getAttribute('href').slice(1); const id=ALIAS[t]||t; if(Object.prototype.hasOwnProperty.call(ACC,id)&&location.hash==='#'+t){e.preventDefault(); route();}});
 })();
+if(new URLSearchParams(location.search).get('asked')==='1'){const a=document.getElementById('ask-thanks');if(a)a.hidden=false;}
 if(new URLSearchParams(location.search).get('sent')==='1'){const t=document.getElementById('form-thanks');if(t)t.hidden=false;}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-share]'); if(!b) return;
@@ -595,5 +647,6 @@ document.addEventListener('click',async e=>{
  if(start && /^[A-Z0-9_-]{2,40}$/.test(start)){ if(urlCode) save(start); setTimeout(function(){apply(start);},0); }
 })();
 </script>
+<script src="answers.js" defer></script>
 </body>
 </html>
